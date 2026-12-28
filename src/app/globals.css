@@ -1,0 +1,285 @@
+* { box-sizing: border-box; }
+:root {
+  --paper: #fcf8fb;
+  --ink: #42253d;
+  --accent: #815371;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 100%;
+  line-height: 1.45;
+  text-align: center;
+}
+
+html { scroll-behavior: smooth; }
+body, h1, h2, h3, p, ol, figure { margin: 0; }
+button, a { color: inherit; font: inherit; }
+button { padding: 0; border: none; background: none; cursor: pointer; }
+a { text-decoration: none; }
+:focus-visible { outline: 2px solid #692757; outline-offset: 5px; }
+svg, img { display: block; }
+::selection { background: #d8b9d4; color: #372132; }
+
+h2 {
+  font-size: clamp(2.7rem, 5.4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -.042em;
+}
+
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  line-height: 1.28;
+}
+
+.join {
+  font: italic 500 .62em/1 var(--serif);
+  vertical-align: .06em;
+}
+
+.caps, .text-link {
+  font-size: .875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  padding-left: .2em;
+}
+
+.icon {
+  width: 1.18em;
+  height: 1.18em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.flourish { width: 145px; color: var(--accent); }
+
+.text-link, .location-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: .6em;
+  transition: color .2s, background .2s;
+}
+
+.text-link {
+  letter-spacing: .13em;
+  border-bottom: 1px solid currentColor;
+  padding: .55em .15em;
+}
+
+.text-link:hover, .location-link:hover { color: #904074; }
+.location-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.portrait-band, footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.portrait-band {
+  padding: clamp(4rem, 8vw, 8rem) 0;
+  display: grid;
+  place-items: center;
+  background: #bea8bc;
+}
+
+.portrait-band::before, footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.portrait-band::before {
+  background: radial-gradient(ellipse closest-side, #d0bbc5b0, #76506740),
+    url("/art/ginkgo.webp") center / cover;
+  filter: hue-rotate(-17deg) saturate(.46) brightness(.98);
+}
+
+.cameo {
+  width: min(47vw, 22rem);
+  aspect-ratio: .78;
+  border-radius: 50%;
+  padding: 7px;
+  background: linear-gradient(135deg, #fce8f1, #a8809a 33%, #f7e8eb 68%, #97728d);
+  box-shadow: 0 0 1px 1px #845975, 0 0 1px 4px #f0dde7, 0 0 0 5px #947189,
+    0 10px 24px #4322395e, 0 0 0 11px #ffeef24d;
+  outline: 2px dotted #edd9e4;
+  outline-offset: 15px;
+}
+
+.cameo img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  border: 1px solid #865a7b;
+}
+
+.location, .celebrations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(4rem, 7vw, 7.5rem) max(1.35rem, 4vw);
+}
+
+.location { justify-content: center; background: #faf5f9; }
+
+.location h3 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin: .43em 0 .25em;
+  text-wrap: balance;
+}
+
+.location .caps { color: var(--accent); }
+
+.welcome {
+  max-width: 25em;
+  font-size: clamp(1.13rem, 1.55vw, 1.3rem);
+  line-height: 1.48;
+  margin-top: 1.3em;
+  text-wrap: pretty;
+}
+
+.sketch {
+  width: min(93%, 30rem);
+  height: auto;
+  margin: 2rem auto 1.2rem;
+  mix-blend-mode: multiply;
+  filter: hue-rotate(-18deg) saturate(.63);
+}
+
+.celebrations {
+  background: radial-gradient(ellipse at center, var(--paper) 18%, #f1e6ee);
+}
+
+.celebrations h2 { margin-top: .4em; }
+
+.celebrations ol {
+  list-style: none;
+  padding: 0;
+  width: min(100%, 75rem);
+  margin: clamp(2.8rem, 5vw, 5rem) auto;
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.celebrations li {
+  padding: 0 clamp(1rem, 2.25vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
+}
+
+.celebrations li + li { border-left: 1px solid #d9c4d2; }
+
+.motif {
+  color: var(--accent);
+  width: clamp(4.1rem, 6.5vw, 5.4rem);
+  margin-bottom: .6rem;
+}
+
+.celebrations h3 {
+  font-weight: 500;
+  line-height: 1.15;
+  font-size: clamp(1.8rem, 2.7vw, 2.55rem);
+  letter-spacing: -.025em;
+}
+
+.celebrations time {
+  font-size: clamp(1.22rem, 1.6vw, 1.45rem);
+  font-style: italic;
+}
+
+.location-link {
+  display: block;
+  align-content: center;
+  font-size: 1.13rem;
+  text-wrap: pretty;
+  line-height: 1.2;
+  color: #633b59;
+  max-width: 15.75em;
+}
+
+.location-link .icon { width: 1em; display: inline; vertical-align: -.25em; margin-right: .25em; }
+.dress-code { font-size: 1.11rem; margin-top: auto; }
+
+footer {
+  padding: clamp(5rem, 8vw, 9rem) 1rem max(5rem, env(safe-area-inset-bottom));
+  background: #d9c5d6;
+}
+
+footer::before {
+  background: linear-gradient(#f7eaf395, #f9ecf7bc), url("/art/silk.webp") center / cover;
+  filter: hue-rotate(-12deg) saturate(.72);
+}
+
+.signature {
+  margin: .33em 0 .45em;
+  font-size: clamp(2.55rem, 8.5vw, 6rem);
+}
+
+@media (min-width: 900px) {
+  .venue-spread { display: grid; grid-template-columns: 44% 56%; }
+  .cameo { width: min(29vw, 24rem); }
+}
+
+@media (max-width: 899px) {
+  .celebrations ol {
+    grid-template-columns: 1fr;
+    width: min(100%, 27rem);
+    gap: 2.35rem;
+  }
+
+  .celebrations li + li {
+    border: none;
+    padding-top: 2.35rem;
+    position: relative;
+  }
+
+  .celebrations li + li::before {
+    content: "";
+    position: absolute;
+    width: 35%;
+    height: 1px;
+    top: 0;
+    background: linear-gradient(90deg, transparent, #ad8aa4, transparent);
+  }
+
+  .celebrations h3 { font-size: 2.15rem; }
+  .celebrations li { gap: .35rem; }
+  .location-link { font-size: 1.18rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* A soft entrance for the portrait and ink drawing on supporting browsers. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cameo, .sketch, .celebrations li {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes appear {
+  from { opacity: .25; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
