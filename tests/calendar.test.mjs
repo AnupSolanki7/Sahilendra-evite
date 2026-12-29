@@ -19,6 +19,8 @@ test("export includes all events at their exact instants and venue links", () =>
   wedding.events.forEach(({ startsAt, venue, name }, i) => {
     const utc = entries[i].match(/DTSTART:(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/);
     assert.ok(utc);
+    const end = new Date(Date.parse(startsAt) + wedding.events[i].durationMinutes * 60000);
+    assert.ok(entries[i].includes("DTEND:" + end.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"));
     const [, y, m, d, hh, mm, ss] = utc;
     assert.equal(Date.parse(`${y}-${m}-${d}T${hh}:${mm}:${ss}Z`), Date.parse(startsAt));
     assert.ok(entries[i].replace(/\\([,;\\])/g, "$1").includes(name));

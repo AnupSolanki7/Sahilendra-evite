@@ -27,6 +27,23 @@ function fold(line: string) {
   return [...parts, part].join("\r\n");
 }
 
+function endTime(start: Date, minutes: number) {
+  return new Date(start.valueOf() + minutes * 60_000);
+}
+
+export function googleCalendarUrl(couple: string, event: Celebration) {
+  const { startsAt, name, venue, dressCode } = event;
+  const start = new Date(startsAt);
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${couple} · ${name}`,
+    dates: `${timestamp(start)}/${timestamp(endTime(start, event.durationMinutes))}`,
+    location: [venue.name, venue.district, venue.city].join(", "),
+    details: `Attire · ${dressCode}\n${venue.mapUrl}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
 export function makeCalendar(name: string, events: Celebration[]) {
   const created = timestamp(new Date());
   const lines = [
@@ -37,13 +54,14 @@ export function makeCalendar(name: string, events: Celebration[]) {
     "X-WR-CALNAME:" + escapeText(name),
   ];
 
-  for (const { id, startsAt, venue, dressCode, name: title } of events) {
+  for (const { id, startsAt, durationMinutes, venue, dressCode, name: title } of events) {
     const start = timestamp(new Date(startsAt));
     lines.push(
       "BEGIN:VEVENT",
       `UID:${id}-${start}@sahilendra-evite`,
       `DTSTAMP:${created}`,
       `DTSTART:${start}`,
+      "DTEND:" + timestamp(endTime(new Date(startsAt), durationMinutes)),
       "SUMMARY:" + escapeText(`${name} · ${title}`),
       "LOCATION:" + escapeText([venue.name, venue.district, venue.city].join(", ")),
       "DESCRIPTION:" + escapeText(`Attire · ${dressCode}\n${venue.mapUrl}`),

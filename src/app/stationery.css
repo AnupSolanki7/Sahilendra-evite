@@ -1,492 +1,279 @@
-/* Everything above the fold occupies one stage. The real invitation is
-   behind the pocket from the start, so there is no cut to a second card. */
-html:has(main:not([data-stage="open"])),
-body:has(main:not([data-stage="open"])) {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-.scene {
-  --envelope-width: min(74vw, 105svh, 61rem);
-  --envelope-height: calc(var(--envelope-width) * .65);
-  --letter-height: clamp(35rem, 90svh, 64rem);
-  --letter-width: min(96vw, calc(var(--letter-height) * .68));
-  --tucked: .55;
-  --duration: 4.25s;
-  --ease: cubic-bezier(.65, 0, .25, 1);
-  --hinge: 0%;
-  --point: 53%;
-  --fold: 0%;
-  --pocket-base: 100%;
-  width: 100%;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  position: relative;
-  overflow: clip;
-  background: #c4a8ba;
-}
-
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/art/silk.webp") center / 100% 100%;
-  filter: saturate(.8) hue-rotate(-10deg) brightness(1.06);
-}
-
-[data-stage]:not([data-stage="open"]) .scene {
-  height: 100dvh;
-}
-
+/* The closed envelope fills the viewport. Its folds share the same apex
+   regardless of aspect ratio. All lengths below are relative to the cover. */
 .cover {
-  position: absolute;
+  position: fixed;
+  z-index: 5;
   inset: 0;
-  z-index: 3;
   width: 100%;
   height: 100%;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  outline-offset: -7px;
-  touch-action: manipulation;
+  overflow: hidden;
+  container-type: size;
   user-select: none;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.envelope, .liner {
-  position: absolute;
-  width: var(--envelope-width);
-  height: var(--envelope-height);
-  border-radius: 3px;
-}
+.cover:focus-visible { outline-offset: -6px; }
 
 .envelope {
-  container-type: size;
-  --fold-top: polygon(0 0, 100% 0, 100% var(--fold), 51.5% 99%, 50% 100%, 48.5% 99%, 0 var(--fold));
-}
-
-.liner {
-  background: linear-gradient(160deg, #744e68, #b38fa8 65%, #90708c);
-  box-shadow: 0 1px 1px #3c1739a1, 0 4px 8px #34112e6b,
-    0 20px 34px -10px #491c4073, 0 40px 75px -16px #35153366;
-}
-
-.pocket, .side-folds, .front-fold, .flap, .paper {
+  --bow: min(100cqw, 69cqh);
+  --rise: 35cqh;
+  --slope: atan2(var(--rise), 50cqw);
+  --seam: hypot(var(--rise), 50cqw);
+  --trim: clamp(10px, 1.9cqh, 22px);
+  --paper: url("/art/navy.webp") center / 100% 100%;
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  perspective: calc(145cqh + 65cqw);
+  perspective-origin: 50% 20%;
+  pointer-events: none;
 }
 
-.pocket {
-  overflow: hidden;
-  border-radius: inherit;
-}
-
-/* Independent folds catch light from the same upper-left source. */
-.side-folds {
-  clip-path: polygon(0 var(--hinge), 50% calc(var(--point) - 2%), 100% var(--hinge), 100% 100%, 0 100%);
-  background: linear-gradient(115deg, #b695b586, #55314d93), url("/art/ginkgo.webp") 28% 65% / 124% auto;
-  filter: hue-rotate(-12deg) saturate(.68);
-}
-
-.front-fold {
-  filter: drop-shadow(0 -1px .4px #fff5fdba) drop-shadow(0 -.3cqh .4cqh #38192c48);
-}
-
-.front-fold .paper {
-  clip-path: polygon(0 var(--pocket-base), 50% calc(var(--point) - 2%), 100% var(--pocket-base), 100% 100%, 0 100%);
+.wing {
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 1px);
+  width: calc(50% + 2px);
   background:
-    radial-gradient(ellipse 39% 25% at 50% 80%, #e8cedeeb 0%, #ecd3ded4 35%, transparent 100%),
-    linear-gradient(154deg, #efd9ea66, #e1bfd357),
-    url("/art/ginkgo.webp") 52% 40% / cover;
-  filter: hue-rotate(-16deg) saturate(.57);
+    linear-gradient(130deg, #010716a8, #12305517 70%, #03112633),
+    var(--paper), #041328;
+  box-shadow: inset 2px 0 #bfa77c, inset 5px 0 #011126, inset 6px 0 #a0875a;
+  overflow: hidden;
+}
+.wing.left { left: auto; right: calc(50% - 1px); transform: scaleX(-1); }
+
+.wing::before {
+  content: "";
+  position: absolute;
+  top: 49.5cqh;
+  left: 0;
+  width: calc(var(--seam) + 8cqh);
+  height: 110%;
+  transform-origin: top left;
+  transform: rotate(var(--slope));
+  background: radial-gradient(ellipse at top left, #13386388, #00051099 59%), var(--paper), #071934;
+  box-shadow: 0 -5px 20px #02091b85, 0 -1px #bda37399, inset 0 2px 3px #8aabe450;
+}
+
+.wing::after {
+  content: "";
+  position: absolute;
+  --corner: min(59cqw, 48cqh);
+  width: var(--corner);
+  height: calc(var(--corner) / 3);
+  bottom: calc(var(--corner) * -.012);
+  right: calc(var(--corner) * -.33);
+  background: url("/art/blossoms.webp") center / contain no-repeat;
+  transform: rotate(-45deg);
 }
 
 .hinge {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--point);
-  transform-origin: 50% 0;
-  transform: perspective(1450px) rotateX(0);
-  backface-visibility: hidden;
-  border-radius: 3px 3px 0 0;
+  inset: 0 0 auto;
+  height: 50cqh;
+  transform-origin: top;
+  filter: drop-shadow(0 14px 15px #010716c7);
 }
 
 .flap {
-  filter: drop-shadow(0 1px .3px #fff1fbaa) drop-shadow(0 .55cqh .35cqh #31162f80)
-    drop-shadow(0 2.1cqh 1.75cqh #341b32a1);
-}
-
-.flap .paper {
-  clip-path: var(--fold-top);
-  background: linear-gradient(150deg, #f5e2f344 7%, #d5bcd433 76%, #a07ca057),
-    url("/art/ginkgo.webp") 50% 24% / cover;
-  filter: hue-rotate(-16deg) saturate(.55) brightness(1.04);
-}
-
-.flap .paper::after {
-  content: "";
   position: absolute;
   inset: 0;
-  clip-path: var(--fold-top);
-  transform: translateY(-1px);
-  background: linear-gradient(140deg, #fff4f93d, transparent 50%, #67426317);
+  clip-path: polygon(0 0,100% 0,100% 30%,50% 100%,0 30%);
+  background:
+    radial-gradient(ellipse at 50% 80%, #28476c33, transparent 60%),
+    linear-gradient(150deg, #17346136, #04112622),
+    var(--paper), #071832;
 }
 
-.wax {
+.half {
   position: absolute;
-  width: min(38cqw, 27cqh);
-  aspect-ratio: 1;
+  width: 50%;
+  left: 50%;
+  inset-block: 0;
+  transform-origin: left;
+}
+.half.left { transform: scaleX(-1); }
+
+.edging {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  transform-origin: left bottom;
+  transform: rotate(calc(-1 * var(--slope)));
+  width: calc(var(--seam) + var(--trim));
+  height: var(--trim);
+  background: linear-gradient(#c39f6c, #fff8d9 8%, #fff5de 25%, #dbc4a1 80%, #fffde6 90%, #936739);
+  box-shadow: 0 1px 2px #ffe5b477, 0 3px 6px #000a;
+}
+
+.edging::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 35%;
+  height: min(calc(var(--seam) / 3), 22cqh);
+  background: url("/art/blossoms.webp") center 72% / auto 100% repeat-x;
+  transform: translateY(27%);
+  filter: drop-shadow(1px 3px 2px #05081370);
+}
+
+.edging::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 7px;
+  background: radial-gradient(circle at 45% 35%, white, #efdfbd 31%, #a07d49 56%, transparent 65%) left / 7px 7px;
+}
+
+.loop {
+  position: absolute;
+  left: -0.5px;
+  top: calc(100% - var(--bow) * .125);
+  width: calc(var(--bow) * .5 + .5px);
+  height: calc(var(--bow) * 2 / 3);
+  background: url("/art/ribbon.webp") right center / 200% 100% no-repeat;
+  transform-origin: 0 18.75%;
+  filter: drop-shadow(2px 9px 7px #020616a6);
+}
+
+.satin {
+  position: absolute;
+  left: 0;
+  top: calc(100% - var(--bow) * .059);
+  width: 105%;
+  height: calc(var(--bow) * .118);
+  border-block: 2px solid #cfb580;
+  background:
+    linear-gradient(100deg, #0007147a, transparent 34%, #b9cffe33 66%, transparent),
+    linear-gradient(#050d2a, #204181 9%, #0a2251 24%, #040d26 66%, #183b70 87%, #030a1d);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, min(5cqw, 5cqh) 50%);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.brooch {
+  position: absolute;
   top: 100%;
   left: 50%;
-  translate: -50% -50%;
-  transition: transform .5s ease;
-  filter: drop-shadow(0 .26cqh .18cqh #341128a8) drop-shadow(.32cqh 1.25cqh 1.1cqh #32132b88);
+  width: calc(var(--bow) * .212);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url("/art/brooch.webp") center / contain no-repeat;
+  filter: drop-shadow(0 4px 4px #040b1a8c);
+}
+.brooch svg { width: 100%; height: 100%; }
+.brooch text {
+  font: 42px var(--script);
+  fill: #745126;
+  stroke: #936e34;
+  stroke-width: .28;
+  text-anchor: middle;
+  filter: drop-shadow(0 1px 0 #fffee6);
 }
 
-.wax::before, .wax::after {
+.pendant {
+  position: absolute;
+  top: 98%;
+  left: calc(50% - .5px);
+  width: 1px;
+  height: 17%;
+  background: #ffde9a;
+}
+.pendant::after {
   content: "";
   position: absolute;
-  inset: 0;
-}
-
-.wax::before {
-  background: url("/art/seal.webp") center / contain no-repeat;
-  filter: saturate(.4) hue-rotate(-28deg) brightness(1.12);
-}
-
-.wax svg {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  font: 400 38px var(--script);
-  text-anchor: middle;
-  fill: #563449;
-  stroke: #452337;
-  stroke-width: .45px;
-  filter: drop-shadow(0 .7px .15px #ffeff0ee) drop-shadow(0 -.65px .3px #3b2037a8);
-}
-
-.wax::after {
-  background: linear-gradient(115deg, transparent 37%, #fff5f670 49%, transparent 60%) 120% 50% / 550% 100%;
-  mask: url("/art/seal.webp") center / contain no-repeat;
-  animation: wax-light 5.4s ease-in-out infinite;
-}
-
-@keyframes wax-light {
-  0%, 48% { background-position: 100% 50%; }
-  80%, 100% { background-position: 0% 50%; }
-}
-
-.inscription {
-  position: absolute;
-  top: 83%;
-  left: 0;
-  width: 100%;
-  translate: 0 -50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3.3cqh;
-  color: #49293f;
-  text-shadow: 0 1px 1px #fffcffee;
-}
-
-.cover-names {
-  font-size: min(6.75cqw, 11cqh);
-  line-height: 1.1;
+  top: 72%;
+  left: 50%;
+  width: calc(var(--bow) * .024);
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #fff6cf, #fffefa 50%, #ac8968 52%, #ffefbd);
+  border: 1px solid #deb374;
+  transform: translateX(-50%) scaleY(1.4) rotate(45deg);
+  box-shadow: 0 0 8px #ffe7be88;
 }
 
 .open-hint {
-  font-size: clamp(.8rem, 1.75cqw, 1rem);
-  display: flex;
-  align-items: center;
-  gap: 1.1em;
-  font-weight: 600;
-  line-height: 1;
+  position: absolute;
+  top: calc(50% + var(--bow) * .384);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff4da;
+  font-size: clamp(19px, calc(var(--bow) * .056), 30px);
+  text-shadow: 0 1px 3px #03091b;
+  letter-spacing: .01em;
+  white-space: nowrap;
 }
-
-.open-hint::before, .open-hint::after {
+.open-hint::after {
   content: "";
-  width: 3.1em;
-  height: 1px;
-  background: linear-gradient(to left, currentColor, transparent);
+  display: block;
+  width: 105%;
+  height: 9px;
+  margin: 6px auto 0;
+  background:
+    linear-gradient(90deg, transparent, #f2d197 40%, transparent 40% 60%, #f2d197 60%, transparent) center / 100% 1px no-repeat,
+    radial-gradient(closest-side, white 30%, #f4d69e 55%, transparent 100%) center / 9px 9px no-repeat;
+  animation: gleam 2.6s ease-in-out infinite alternate;
 }
 
-.open-hint::after { transform: rotate(180deg); }
-.touch-hint { display: none; }
-
-@media (hover: none) {
-  .touch-hint { display: block; }
-  .mouse-hint { display: none; }
-}
-
-@media (hover: hover) {
-  [data-stage="closed"] .cover:hover .wax { transform: scale(1.045); }
-}
-
-/* Letterpress face */
-.invitation {
-  position: relative;
-  container-type: size;
-  width: var(--letter-width);
-  height: var(--letter-height);
-  background: #efdeee url("/art/frame.webp") center / 100% 100% no-repeat;
-  box-shadow: 0 1px 3px #3e1a3b60, 0 10px 35px #42213e4f, 0 30px 65px #34133040;
-  overflow: hidden;
-  outline: none;
-}
-
-.wording {
-  position: absolute;
-  inset: 11% 10% 10%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-shadow: 0 1px 1px #fff9;
-}
-
-.wording .rings {
-  color: var(--accent);
-  width: min(16cqw, 9.5cqh);
-  margin-bottom: 1.8cqh;
-}
-
-.intro-line, .invite-line {
-  font-style: italic;
-  font-size: clamp(1.05rem, min(5.4cqw, 3.4cqh), 1.75rem);
-  line-height: 1.14;
-}
-
-.wording h1 {
-  font-size: min(19cqw, 12.6cqh);
-  margin: 3.4cqh 0 2cqh;
-  line-height: .97;
-}
-
-.ampersand {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: .55em;
-  font: italic 500 min(9cqw, 5cqh)/1 var(--serif);
-  color: var(--accent);
-  margin: .08em 0 .23em;
-}
-
-.ampersand::before, .ampersand::after {
-  content: "";
-  width: 1.5em;
-  height: 1px;
-  background: currentColor;
-  opacity: .55;
-}
-
-.wording .flourish {
-  width: min(32cqw, 19cqh);
-  margin: 2cqh 0 1.4cqh;
-}
-
-.wording time {
-  font-size: min(6.7cqw, 4.1cqh);
-  font-weight: 600;
-  letter-spacing: .025em;
-  line-height: 1.1;
-}
-
-.card-city {
-  margin-top: 1.35cqh;
-  font-size: clamp(.8rem, 3.5cqw, 1rem);
-}
-
-.scroll-cue {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 44px;
-  position: absolute;
-  bottom: -6%;
-  color: var(--accent);
-}
-
-.scroll-cue svg { width: 30px; }
-
-.ribbon {
-  position: absolute;
-  left: 0;
-  top: 51%;
-  width: 100%;
-  aspect-ratio: 2;
-  translate: 0 -37%;
-  filter: drop-shadow(0 .8cqh .8cqh #512f4b70);
-}
-
-.ribbon div {
+.pearls {
   position: absolute;
   inset: 0;
-  background: url("/art/bow.webp") center / contain no-repeat;
-  filter: hue-rotate(-15deg) saturate(.75);
-  transform-origin: 50% 37%;
+  pointer-events: none;
 }
-
-.ribbon::after {
-  content: "";
+.pearls span {
+  display: block;
   position: absolute;
-  inset: 0;
-  background: url("/art/bow.webp") center / contain no-repeat;
-  clip-path: ellipse(5% 10% at 50% 37%);
-  transform-origin: 50% 37%;
-  filter: hue-rotate(-15deg) saturate(.75);
+  top: 101%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 25%, white 6%, #f3efdf 22%, #e4e2ef 39%, #a69ba2 66%, #fff7e5 84%);
+  box-shadow: 0 0 10px #fff8e559;
+  animation: ascend linear both;
 }
 
-.bow-left {
-  --side: -1;
-  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
-}
+/* All times are relative to the initial tap. A second tap bypasses the sequence. */
+[data-stage="opening"] .cover { animation: unseal 6.55s both; }
+[data-stage="opening"] .open-hint { animation: vanish .3s both; }
+[data-stage="opening"] .loop { animation: untie 1.55s cubic-bezier(.46,0,.38,1) both; }
+[data-stage="opening"] .satin { animation: pull 1.95s ease-in-out both; }
+[data-stage="opening"] .hinge { animation: lift 1.37s 1.79s cubic-bezier(.55,.05,.3,1) both; }
+[data-stage="opening"] .wing { animation: part 1.45s 2.91s cubic-bezier(.55,0,.3,1) both; }
+[data-stage="opening"] .wording { animation: appear 1.65s 4.38s ease-out both; }
+[data-stage="opening"] .chiffon { animation: appear 1s 5.25s ease-out both; }
 
-.bow-right {
-  --side: 1;
-  clip-path: polygon(49.9% 0, 100% 0, 100% 100%, 49.9% 100%);
-}
-
-/* Motion is driven by a single clock. The seal rides the flap as it lifts.
-   The pocket falls away before the two ends of the bow are pulled apart. */
-main:not([data-stage="open"]) .wording,
-main:not([data-stage="open"]) .details { visibility: hidden; }
-
-main:not([data-stage="open"]) .invitation {
-  transform: scale(var(--tucked));
-  visibility: hidden;
-}
-
-[data-stage="opening"] .cover { animation: unseal var(--duration) both; }
-[data-stage="opening"] .inscription { animation: fade-ink var(--duration) both; }
-[data-stage="opening"] .hinge { animation: lift var(--duration) var(--ease) both; }
-[data-stage="opening"] .wax { animation: press var(--duration) both; }
-[data-stage="opening"] .liner,
-[data-stage="opening"] .pocket { animation: slide-away var(--duration) var(--ease) both; }
-[data-stage="opening"] .invitation { animation: draw-card var(--duration) var(--ease) both; }
-[data-stage="opening"] .ribbon div { animation: untie var(--duration) var(--ease) both; }
-[data-stage="opening"] .ribbon::after { animation: knot var(--duration) var(--ease) both; }
-[data-stage="opening"] .wording { animation: ink var(--duration) ease-out both; }
-
-@keyframes unseal {
-  0%, 60% { opacity: 1; }
-  66%, 100% { opacity: 0; }
-}
-
-@keyframes fade-ink {
-  0% { opacity: 1; }
-  12%, 100% { opacity: 0; }
-}
-
-@keyframes press {
-  0% { transform: scale(1); }
-  5% { transform: scale(.92); }
-  12%, 100% { transform: scale(1.04); }
-}
-
-@keyframes lift {
-  0%, 6% { transform: perspective(1450px) rotateX(0); }
-  36%, 100% { transform: perspective(1450px) rotateX(150deg); }
-}
-
-@keyframes slide-away {
-  0%, 18% { transform: translateY(0); }
-  31% { transform: translateY(17svh); }
-  54%, 100% { transform: translateY(110vh); }
-}
-
-@keyframes draw-card {
-  0%, 4% { visibility: hidden; transform: scale(var(--tucked)); }
-  5%, 20% { visibility: visible; transform: scale(var(--tucked)); }
-  38% { transform: translateY(-5%) scale(.92); }
-  56%, 100% { transform: none; visibility: visible; }
-}
-
-@keyframes knot {
-  0%, 53% { transform: none; }
-  61% { transform: scale(.91, 1.07); }
-  65% { transform: scale(1.08, .95); opacity: 1; }
-  70%, 100% { transform: rotateY(80deg) scale(.15); opacity: 0; }
-}
-
+@keyframes unseal { 0%, 97% { opacity: 1; } to { opacity: 0; } }
+@keyframes vanish { to { opacity: 0; } }
+@keyframes gleam { from { opacity: .45; } to { opacity: 1; } }
 @keyframes untie {
-  0%, 53% { transform: none; opacity: 1; }
-  61% { transform: scale(.9, 1.06); opacity: 1; }
-  66% { transform: translateX(calc(var(--side) * 2%)) scale(1.08, .72) rotate(calc(var(--side) * 5deg)); opacity: 1; }
-  80%, 100% { transform: translate(calc(var(--side) * 74%), 16%) rotate(calc(var(--side) * -16deg)) scale(1.18, .44); opacity: 0; }
+  0% { transform: none; }
+  32% { transform: scale(1.13,.95) rotate(-7deg); }
+  62% { opacity: 1; transform: rotate(-18deg) scale(1.38,.68); }
+  92%,100% { opacity: 0; transform: rotate(-25deg) scale(1.9,.09); }
+}
+@keyframes pull {
+  0%,30% { opacity: 0; transform: scale(.32,.36); }
+  52% { opacity: .8; }
+  66% { opacity: 1; transform: scale(1,1); }
+  100% { opacity: 1; transform: translateX(102%); }
+}
+@keyframes lift {
+  0% { transform: rotateX(0); }
+  75% { opacity: 1; }
+  100% { transform: rotateX(155deg); opacity: 0; }
+}
+@keyframes part { to { translate: var(--outward, 102%) 0; } }
+.wing.left { --outward: -101%; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ascend {
+  0% { opacity: 0; transform: translate(0,0) scale(.45); }
+  14% { opacity: .95; }
+  28% { transform: translate(var(--sway), -33cqh) scale(1); }
+  54% { opacity: .8; transform: translate(0, -62cqh) scale(.9); }
+  80% { transform: translate(calc(-1 * var(--sway)), -88cqh) scale(.75); }
+  100% { opacity: 0; transform: translate(0, -112cqh) scale(.4); }
 }
 
-@keyframes ink {
-  0%, 78% { visibility: hidden; opacity: 0; transform: translateY(1.5%); }
-  79% { visibility: visible; opacity: 0; }
-  100% { visibility: visible; opacity: 1; transform: none; }
-}
-
-@media (max-aspect-ratio: 6/5) {
-  .scene {
-    --envelope-width: min(82vw, 60svh);
-    --envelope-height: min(91svh, 120vw);
-    --tucked: .82;
-    --hinge: 14%;
-    --point: 49%;
-    --fold: 29%;
-    --pocket-base: 74%;
-  }
-
-  .scene::before { background-size: cover; }
-  .wax { width: 33cqw; }
-  .inscription { top: 77%; gap: 3.8cqh; }
-  .cover-names { font-size: 10.4cqw; }
-  .open-hint { font-size: clamp(.85rem, 3.4cqw, 1.05rem); }
-  .flap .paper { background-position: 55% 28%; background-size: 125% auto; }
-  .front-fold .paper {
-    background:
-      radial-gradient(ellipse 56% 22% at 50% 77%, #f0dae8eb 0%, #ead6e6bf 40%, transparent),
-      linear-gradient(150deg, #efd9ea44, #d8b0c944),
-      url("/art/ginkgo.webp") 51% 70% / cover;
-  }
-  .side-folds { background-size: cover; }
-}
-
-@media (max-width: 640px) and (orientation: portrait) {
-  .scene {
-    --envelope-width: 100%;
-    --envelope-height: 100%;
-    --letter-width: 100%;
-    --letter-height: max(34rem, 100svh);
-    --tucked: .91;
-    --point: 47%;
-    --hinge: 19%;
-    --fold: 41%;
-    --pocket-base: 69%;
-  }
-
-  .scene::before { background-image: none; }
-  .wax { width: 36cqw; }
-  .envelope, .liner { border-radius: 0; }
-  .inscription { top: 76%; gap: 3.4cqh; }
-  .cover-names { font-size: 10.85cqw; }
-  .flap .paper { background-size: max(121%, 52svh) auto; }
-  .wording h1 { margin: 4.2cqh 0 3cqh; }
-  .wording .flourish { margin: 2.6cqh 0 2cqh; }
-}
-
-@media (max-height: 550px) and (orientation: landscape) {
-  .scene { --tucked: .3; }
-  .open-hint { font-size: .75rem; }
-  .inscription { gap: 2cqh; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wax::after { animation: none; }
-  .wax { transition: none; }
-  .scene { --duration: 1ms; }
+@media (max-height: 450px) and (orientation: landscape) {
+  .open-hint { top: 80%; font-size: 18px; }
 }

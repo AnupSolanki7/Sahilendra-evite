@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d5c0d2",
+  themeColor: "#061328",
   viewportFit: "cover",
 };
 
@@ -27,16 +27,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN">
       <head>
-        <link rel="preload" href="/art/ginkgo.webp" as="image" />
-        <link rel="preload" href="/art/seal.webp" as="image" />
+        <link rel="preload" href="/art/navy.webp" as="image" />
+        <link rel="preload" href="/art/ribbon.webp" as="image" />
       </head>
       <body>
         <noscript>
           <style>{`
             html, body { overflow: auto !important; }
-            .scene { height: auto !important; }
-            .cover, .ribbon, .liner, .replay { display: none !important; }
-            .invitation, .wording, .details { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+            .cover, .sound, .foil, .countdown, .replay, .rsvp form, .rsvp small, .gallery button, .date-section button { display: none !important; }
+            .invitation { visibility: visible !important; }
           `}</style>
         </noscript>
         {children}
