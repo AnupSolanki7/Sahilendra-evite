@@ -14,7 +14,7 @@ Edit [src/data/wedding.ts](src/data/wedding.ts) and rebuild before sharing.
 - Set the time zone, country, main ceremony and ordered `events` list. Keep the ceremony in the list, use unique event IDs and include the local UTC offset in every ISO timestamp. Events on the ceremony date appear in the timeline. Earlier events appear under Pre-Wedding Events. Replace the sample 60-minute calendar durations with the actual lengths.
 - Supply `mapUrl` for each venue and a Google Maps `embedUrl` for the wedding map. The demo links point to general areas. Verify the final pins.
 - Confirm the guest instructions and replace the `photos` array with approved images, descriptions and crop positions. Keep the array non-empty. Set `soundtrack` to an empty string to remove the audio control. The repository is public, so use only assets and contact details approved for publication.
-- Set `whatsapp` to the host’s full international phone number with country code. Leaving it empty opens WhatsApp’s chat picker. Guests review and send their own reply. They can also copy the draft. This static site does not store replies or send messages automatically.
+- Set `whatsapp` to the host’s full international phone number with country code. Leaving it empty opens WhatsApp’s chat picker. Guests review and send their own reply. After entering their name and attendance, guests can follow the direct link, copy their reply or use their device’s share menu when available. This static site does not store replies or send messages automatically.
 
 ## Development
 

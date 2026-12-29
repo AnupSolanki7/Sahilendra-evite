@@ -98,52 +98,82 @@ export function Countdown() {
 }
 
 export function RSVP() {
-  const [draft, setDraft] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [name, setName] = useState("");
+  const [attending, setAttending] = useState("");
+  const [note, setNote] = useState("");
+  const [canShare, setCanShare] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const link = useRef<HTMLAnchorElement>(null);
+  const draft = composeReply(coupleName, name, attending, note);
 
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fields = new FormData(e.currentTarget);
-    const message = composeReply(coupleName, String(fields.get("name")), String(fields.get("response")), String(fields.get("note")));
-    setDraft(message);
-    setCopied(false);
-    window.open(whatsappUrl(wedding.whatsapp, message), "_blank", "noopener,noreferrer");
+  useEffect(() => {
+    setCanShare(typeof navigator.share === "function");
+  }, []);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    // Enter in the name field should use the same link as a tap.
+    event.preventDefault();
+    link.current?.click();
+  }
+
+  async function copyReply() {
+    try {
+      await navigator.clipboard.writeText(draft);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
+
+  async function shareReply() {
+    try {
+      await navigator.share({ text: draft });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setStatus("manual");
+    }
   }
 
   return (
     <section className="rsvp">
       <Heading icon="mail">RSVP</Heading>
       <p>Please let us know if you can join us.</p>
-      <form onSubmit={submit} onChange={() => setDraft("")}>
+      <form onSubmit={submit} onChange={() => setStatus("idle")}>
         <label>Your name
-          <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={90} placeholder="Full name" />
+          <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={90} placeholder="Full name"
+            value={name} onChange={e => setName(e.target.value)} />
         </label>
         <label>Will you be attending?
-          <select name="response" required defaultValue="">
+          <select name="response" required value={attending} onChange={e => setAttending(e.target.value)}>
             <option value="" disabled>Select your response</option>
             <option>Yes, I’ll be there!</option>
             <option>Sorry, I can’t make it</option>
           </select>
         </label>
         <label>Message <span>(optional)</span>
-          <textarea name="note" rows={3} maxLength={500} placeholder="A note for the couple" />
+          <textarea name="note" rows={3} maxLength={500} placeholder="A note for the couple"
+            value={note} onChange={e => setNote(e.target.value)} />
         </label>
-        <button type="submit" className="gold-button">Continue to WhatsApp</button>
+        {draft ? (
+          <a ref={link} className="gold-button" href={whatsappUrl(wedding.whatsapp, draft)}
+            target="_top" rel="noreferrer" aria-describedby="rsvp-help">Continue to WhatsApp</a>
+        ) : (
+          <button type="submit" className="gold-button">Continue to WhatsApp</button>
+        )}
       </form>
-      <small>{wedding.whatsapp ? "Tap Send in WhatsApp to complete your RSVP." :
+      <small id="rsvp-help">{wedding.whatsapp ? "Tap Send in WhatsApp to complete your RSVP." :
         "Choose the couple’s chat in WhatsApp, then tap Send to complete your RSVP."}</small>
       {draft && (
-        <div className="draft">
-          <p>You can also share this reply yourself.</p>
-          <p>{draft}</p>
-          <button type="button" className="text-link" onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(draft);
-              setCopied(true);
-            } catch {
-              window.prompt("Copy your RSVP", draft);
-            }
-          }}>{copied ? "Reply copied" : "Copy reply"}</button>
+        <div className="reply-options">
+          <button type="button" className="text-link" onClick={copyReply} aria-live="polite">
+            {status === "copied" ? "Reply copied" : "Copy reply"}
+          </button>
+          {canShare && <button type="button" className="text-link" onClick={shareReply}>Share reply</button>}
+          {status === "manual" && (
+            <label>Copy this reply and paste it into WhatsApp
+              <textarea readOnly autoFocus rows={5} value={draft} onFocus={e => e.currentTarget.select()} />
+            </label>
+          )}
         </div>
       )}
     </section>

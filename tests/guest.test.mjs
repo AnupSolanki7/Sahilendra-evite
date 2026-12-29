@@ -29,3 +29,16 @@ test("WhatsApp drafts preserve optional notes, names and special characters", ()
   assert.equal(new URL(whatsappUrl("+91 123-456", reply)).pathname, "/91123456");
   assert.ok(composeReply("A & B", "Guest", "No", "  ").endsWith("No"));
 });
+
+test("guest details are required before creating a WhatsApp link or enabling copy", () => {
+  assert.equal(composeReply(coupleName, "  ", "Yes", "Message"), "");
+  assert.equal(composeReply(coupleName, "Guest", "", "Message"), "");
+  assert.equal(composeReply(coupleName, "Guest", "No", ""), `Wedding RSVP for ${coupleName}\nGuest\nNo`);
+});
+
+test("both contact picker and addressed links preserve multiline draft text", () => {
+  const text = composeReply(coupleName, "Test Guest", "Yes", "Two seats & 1 child\nThank you! 🪷");
+  for (const [phone, prefix] of [["", "https://wa.me/"], ["+91 000 000 0000", "https://wa.me/910000000000"]]) {
+    assert.equal(whatsappUrl(phone, text), prefix + "?text=" + encodeURIComponent(text));
+  }
+});

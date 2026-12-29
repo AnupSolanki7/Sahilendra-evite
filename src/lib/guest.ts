@@ -9,6 +9,7 @@ export function timeRemaining(target: number, now: number) {
 }
 
 export function composeReply(couple: string, name: string, attending: string, note: string) {
+  if (!name.trim() || !attending.trim()) return "";
   return [`Wedding RSVP for ${couple}`, name.trim(), attending, note.trim()].filter(Boolean).join("\n");
 }
 

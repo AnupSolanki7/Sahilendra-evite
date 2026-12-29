@@ -380,8 +380,8 @@ dt, .pre-wedding time { color: var(--champagne); font-weight: 600; }
 }
 .rsvp .gold-button { width: 100%; padding-inline: 9px; }
 .rsvp small { display: block; color: #f0e4d2; font-size: .86em; }
-.draft { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 20px; border-top: 1px solid var(--faint); padding-top: 16px; }
-.draft p + p { margin-top: .7em; }
+.reply-options { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.25em; font-size: .92em; }
+.reply-options label { width: 100%; margin-top: 12px; }
 footer { padding-bottom: max(4rem, env(safe-area-inset-bottom)); }
 .signature { margin-top: .35em; color: var(--champagne); }
 .replay { margin-top: 1.6em; font-size: .85em; }
