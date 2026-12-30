@@ -1,8 +1,8 @@
 # Sahilendra Evite
 
-A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the navy bow to open the envelope. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
+A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the ruby and gold seal to lift the velvet flap and reveal the invitation. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
 
-Guests can play an original instrumental, scratch or tap the silver heart, save the ceremony in Google Calendar or download the full itinerary, swipe through photos, check the countdown, find directions and prepare a WhatsApp RSVP. The replay control returns to the envelope.
+Guests can play an original instrumental, scratch or tap the gold heart, save the ceremony in Google Calendar or download the full itinerary, swipe through photos, check the countdown, find directions and prepare a WhatsApp RSVP. The replay control returns to the envelope.
 
 ## Client details
 
@@ -40,7 +40,7 @@ Serve `out/` at the domain root. The static export includes the calendar file at
 
 ## Implementation
 
-- [InvitationExperience.tsx](src/components/InvitationExperience.tsx) and [stationery.css](src/app/stationery.css) control the envelope, bow, pearl animation, audio, skip and replay.
+- [InvitationExperience.tsx](src/components/InvitationExperience.tsx) and [stationery.css](src/app/stationery.css) control the envelope folds, seal, card and gold sparkles, audio, skip and replay.
 - [page.tsx](src/app/page.tsx) and [globals.css](src/app/globals.css) define the invitation sections and responsive layout.
 - [DateReveal.tsx](src/components/DateReveal.tsx) draws the scratchable foil and opens the calendar choices.
 - [GuestFeatures.tsx](src/components/GuestFeatures.tsx) includes the gallery, countdown and RSVP.

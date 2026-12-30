@@ -1,8 +1,8 @@
 :root {
-  --navy: #061328;
-  --champagne: #f4d6a3;
+  --wine: #3c030d;
+  --champagne: #fbd69a;
   --cream: #fff5e3;
-  --faint: #ddc7a24d;
+  --faint: #e4b77766;
   --script: "Pinyon Script", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: Arial, Helvetica, sans-serif;
@@ -10,13 +10,25 @@
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, ol, dl, dd { margin: 0; }
-html { background: var(--navy); scroll-behavior: smooth; }
+html { background: var(--wine); scroll-behavior: smooth; }
 body {
   color: var(--cream);
   font: 500 clamp(19px, 4.7vw, 23px)/1.45 var(--serif);
   text-align: center;
-  background: #041126 url("/art/navy.webp") center top / 100vw 100vh fixed;
+  background: var(--wine);
+  isolation: isolate;
   -webkit-font-smoothing: antialiased;
+}
+/* The fabric stays still behind the letter while guests scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse, transparent 32%, #27010933 78%, #2001068f),
+    url("/art/velvet.webp") center / cover no-repeat,
+    #55040d;
 }
 html:has([data-stage]:not([data-stage="open"])), html:has(dialog[open]) {
   overflow: hidden;
@@ -40,9 +52,10 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   top: max(14px, env(safe-area-inset-top));
   right: max(15px, env(safe-area-inset-right));
   z-index: 8;
-  border: 1px solid #f5e5c26b;
-  border-radius: 9px;
-  background: #05142bb8;
+  border: 1px solid #eac28394;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #21000275, inset 0 1px 6px #fbc87726;
+  background: #40050cba;
   color: var(--cream);
   width: 43px;
   height: 43px;
@@ -57,7 +70,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   top: 68px;
   font-size: 16px;
   padding: .2em .5em;
-  background: var(--navy);
+  background: var(--wine);
 }
 
 .invitation {
@@ -66,14 +79,14 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   margin: auto;
   max-width: 790px;
   overflow: clip;
-  background-color: #05132a;
+  background-color: #48030e;
   background-image:
-    radial-gradient(ellipse at 50% 50%, #17315a6b, transparent 68%),
+    radial-gradient(ellipse at 50% 50%, #9b182670, transparent 68%),
     radial-gradient(circle at 20% 20%, #ffdfab94 .6px, transparent 1px),
-    radial-gradient(circle at 75% 50%, #d9e1ff55 .7px, transparent 1.2px),
+    radial-gradient(circle at 75% 50%, #ffe7c076 .7px, transparent 1.2px),
     radial-gradient(circle at 35% 60%, #fffaf055 .5px, transparent 1px);
   background-size: 100% 960px, 137px 131px, 99px 113px, 57px 103px;
-  box-shadow: 0 0 74px #010614bd;
+  box-shadow: 0 0 74px #180104d9;
   isolation: isolate;
 }
 .vines {
@@ -111,7 +124,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   display: grid;
   place-items: center;
   padding: 22svh 8% 14svh;
-  text-shadow: 0 2px 10px #010815;
+  text-shadow: 0 2px 10px #1f0106;
 }
 .sky {
   position: absolute;
@@ -119,7 +132,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   margin-inline: auto;
   width: min(100%, 66svh);
   aspect-ratio: 2/3;
-  background: url("/art/moon.webp") center top / cover no-repeat;
+  background: url("/art/ruby-moon.webp") center top / cover no-repeat;
   mask-image: linear-gradient(#000 52%, transparent 100%);
   z-index: -1;
 }
@@ -136,6 +149,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
 .sky::after { transform: scaleX(-1) translateY(-8%); animation-delay: -1.7s; }
 @keyframes glimmer { from { opacity: .08; } to { opacity: 1; } }
 .wording { width: 100%; }
+.wording h1 { color: #fff0cd; }
 .wording p { font-size: clamp(21px, min(6.5vw, 3.4svh), 32px); letter-spacing: .015em; }
 .heart-rule {
   margin: 13px auto;
@@ -158,7 +172,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   padding-block: 2.5svh 0;
   font-size: clamp(55px, min(20vw, 11.8svh), 118px);
   line-height: 1.11;
-  text-shadow: 0 0 26px #f5dca02b;
+  text-shadow: 0 0 26px #fac1713f;
 }
 #couple .join { font-size: .49em; margin: .34em 0 .26em; }
 #couple small { font: 500 clamp(16px, 2.2svh, 21px)/1.4 var(--serif); margin-top: .4em; }
@@ -216,9 +230,9 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   padding: 12px 28px;
   min-height: 48px;
   background: linear-gradient(120deg, #e9c184, #fff2d4 53%, #e9c384);
-  box-shadow: inset 0 1px #fff5da, 0 4px 18px #020b1c66;
+  box-shadow: inset 0 1px #fff5da, 0 4px 18px #2a000944;
   border-radius: 40px;
-  color: #091931;
+  color: #460411;
   text-transform: uppercase;
   font: 600 12px/1.4 var(--sans);
   letter-spacing: .13em;
@@ -248,11 +262,11 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   display: grid;
   place-items: center;
   container-type: inline-size;
-  filter: drop-shadow(0 0 14px #b4caff30);
+  filter: drop-shadow(0 0 14px #ffc74650);
 }
 .heart-base, .foil, .foil canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heart-wrap time {
-  color: #15213c;
+  color: #610817;
   position: relative;
   bottom: 4%;
   display: grid;
@@ -271,7 +285,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
   position: absolute;
   animation: burst 1.45s cubic-bezier(.15,.6,.3,1) both;
 }
-.confetti i:nth-child(even) { background: #f3f3ff; width: 7px; border-radius: 50%; height: 7px; }
+.confetti i:nth-child(even) { background: #fff4de; width: 7px; border-radius: 50%; height: 7px; }
 @keyframes burst {
   from { opacity: 0; transform: rotate(var(--angle)) translateY(45px); }
   23% { opacity: 1; }
@@ -279,7 +293,7 @@ h3 { font-size: 1.19em; font-weight: 600; line-height: 1.25; }
 }
 dialog {
   background: #fff6e7;
-  color: var(--navy);
+  color: var(--wine);
   border-radius: 23px 23px 0 0;
   width: min(100%, 520px);
   max-width: 100%;
@@ -287,7 +301,7 @@ dialog {
   padding: 0;
   border: 0;
 }
-dialog::backdrop { background: #010718ad; }
+dialog::backdrop { background: #240106bb; }
 .calendar-options { padding: 32px 24px max(24px,env(safe-area-inset-bottom)); }
 .calendar-options p { font-size: .9em; margin: .3em 0 1em; }
 .calendar-options a { display: flex; align-items: center; gap: 12px; border-top: 1px solid #d4be9a; padding: 16px 0; font-size: .92em; }
@@ -299,7 +313,7 @@ dialog :focus-visible { outline-color: #855e2a; }
   padding: 0;
   margin-top: clamp(40px, 7vw, 64px);
   overflow: hidden;
-  background: #031127;
+  background: #46040b;
   border-radius: 22px;
   aspect-ratio: 1.42;
   box-shadow: 0 0 0 1px var(--faint);
@@ -314,7 +328,7 @@ dialog :focus-visible { outline-color: #855e2a; }
   width: 44px;
   top: calc(50% - 25px);
   color: white;
-  filter: drop-shadow(0 1px 2px #10131b);
+  filter: drop-shadow(0 1px 2px #220403);
 }
 .next { left: auto; right: 0; }
 .dots {
@@ -322,7 +336,7 @@ dialog :focus-visible { outline-color: #855e2a; }
   justify-content: center;
   position: absolute;
   inset: auto 0 0;
-  background: linear-gradient(transparent, #040d23a8);
+  background: linear-gradient(transparent, #210208a8);
 }
 .dots button { width: 30px; height: 44px; }
 .dots button::before { content: ""; width: 7px; height: 7px; background: #ffffff88; border-radius: 50%; }
@@ -363,7 +377,7 @@ dt, .pre-wedding time { color: var(--champagne); font-weight: 600; }
 .pre-wedding p + h3 { margin-top: 1em; }
 .rsvp form { margin: 24px auto 12px; text-align: left; }
 .rsvp label { display: block; margin-bottom: 17px; font-size: .96em; }
-.rsvp label span { color: #dfd6c9; }
+.rsvp label span { color: #f1d8c2; }
 .rsvp input, .rsvp select, .rsvp textarea {
   display: block;
   width: 100%;
@@ -371,7 +385,7 @@ dt, .pre-wedding time { color: var(--champagne); font-weight: 600; }
   margin-top: 5px;
   padding: 14px 12px;
   background: #fffcf6;
-  color: #10203c;
+  color: #3c0612;
   color-scheme: light;
   font: 16px/1.45 var(--sans);
   border: 0;
@@ -391,7 +405,7 @@ footer { padding-bottom: max(4rem, env(safe-area-inset-bottom)); }
   .date-section h2 { font-size: 10.25vw; }
 }
 @media (min-aspect-ratio: 2/3) {
-  .hero { background: radial-gradient(ellipse at top, #020b1c 25%, transparent 75%); isolation: isolate; }
+  .hero { background: radial-gradient(ellipse at top, #520108 25%, transparent 75%); isolation: isolate; }
   .sky { mask-image: linear-gradient(black 50%, transparent), linear-gradient(to right, transparent, black 14% 86%, transparent); mask-composite: intersect; }
 }
 @media (max-height: 550px) and (orientation: landscape) {

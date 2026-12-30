@@ -10,12 +10,12 @@ const width = 540;
 const height = 480;
 const outline = "M270 476C228 429 4 302 4 151C4 -8 191 -44 270 80C349 -44 536 -8 536 151C536 302 312 429 270 476Z";
 
-function paintSilver(canvas: HTMLCanvasElement) {
+function paintGold(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return 0;
   const path = new Path2D(outline);
   const metal = ctx.createLinearGradient(0, 0, width, height);
-  ["#96adce", "#f6fbff", "#96afd6", "#e9f1ff", "#768cad", "#f6fcff"].forEach(
+  ["#ad6b22", "#ffedb1", "#eab053", "#fff1ba", "#cc852d", "#ffdf85"].forEach(
     (color, i) => metal.addColorStop(i / 5, color)
   );
   ctx.save();
@@ -28,7 +28,7 @@ function paintSilver(canvas: HTMLCanvasElement) {
     const x = Math.random() * width;
     const y = Math.random() * height;
     const size = 1 + Math.random() * 3;
-    ctx.fillStyle = Math.random() > .32 ? "#ffffff99" : "#365a9355";
+    ctx.fillStyle = Math.random() > .32 ? "#fff6c584" : "#7b3b0d6b";
     ctx.fillRect(x, y, size, size);
     if (i % 450 === 0) {
       ctx.fillStyle = "white";
@@ -92,7 +92,7 @@ export default function DateReveal() {
 
   useEffect(() => {
     if (!canvas.current) return;
-    initialArea.current = paintSilver(canvas.current);
+    initialArea.current = paintGold(canvas.current);
     if (!initialArea.current) setRevealed(true);
   }, []);
 
