@@ -29,6 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preload" href="/art/velvet.webp" as="image" />
         <link rel="preload" href="/art/ribbon.webp" as="image" />
+        <link rel="preload" href="/art/brooch.webp" as="image" />
+        <link rel="preload" href="/art/blossoms.webp" as="image" />
+        <link rel="preload" href="/art/navy.webp" as="image" />
       </head>
       <body>
         <noscript>
