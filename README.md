@@ -1,6 +1,6 @@
 # Sahilendra Evite
 
-A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the pearl monogram to untie the satin bow. The red velvet flap lifts, the two folds part and pearls rise to reveal the invitation. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
+A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the pearl monogram to untie the satin bow. The loops roll in as the ends pull free. Four velvet flaps fold outward from the centre and pearls rise to reveal the invitation. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
 
 Guests can play an original instrumental, scratch or tap the gold heart, save the ceremony in Google Calendar or download the full itinerary, swipe through photos, check the countdown, find directions and prepare a WhatsApp RSVP. The replay control returns to the envelope.
 

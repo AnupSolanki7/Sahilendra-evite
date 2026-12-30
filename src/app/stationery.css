@@ -27,6 +27,7 @@ main:not([data-stage="open"]) .sound {
   --rise: 35cqh;
   --slope: atan2(var(--rise), 50cqw);
   --seam: hypot(var(--rise), 50cqw);
+  --diagonal: calc(hypot(50cqw, 50cqh) + 4px);
   --trim: clamp(10px, 1.9cqh, 22px);
   /* Retain the original embossed pattern as luminance under the velvet. */
   --velvet:
@@ -36,38 +37,70 @@ main:not([data-stage="open"]) .sound {
   position: absolute;
   inset: 0;
   perspective: calc(145cqh + 65cqw);
-  perspective-origin: 50% 20%;
+  perspective-origin: center;
   pointer-events: none;
 }
 
+/* Each fold is hinged to its own outside edge. Only the front faces
+   are visible. The side triangles tuck a little under the two flaps. */
+.side-panel, .lower-flap, .hinge {
+  position: absolute;
+  backface-visibility: hidden;
+  --unfold: 2.38s cubic-bezier(.32,.12,.64,.9) both;
+}
+.side-panel {
+  top: 0;
+  width: calc(50% + 1px);
+  height: 100%;
+  filter: drop-shadow(0 0 8px #190004b3);
+}
+.side-panel.left { left: 0; transform-origin: left; --turn: -90deg; }
+.side-panel.right { right: 0; transform-origin: right; --turn: 90deg; }
+.side-panel.left .wing { transform: scaleX(-1); }
+
 .wing {
   position: absolute;
-  inset: 0 auto 0 calc(50% - 1px);
-  width: calc(50% + 2px);
+  inset: 0;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
   background:
     linear-gradient(130deg, #210005bf, #62031838 70%, #32040c5c),
     var(--velvet);
   background-blend-mode: normal, screen, luminosity, normal;
-  box-shadow: inset 2px 0 #bfa77c, inset 5px 0 #350408, inset 6px 0 #a0875a;
-  overflow: hidden;
 }
-.wing.left { left: auto; right: calc(50% - 1px); transform: scaleX(-1); }
-
-.wing::before {
+.wing::before, .wing::after {
   content: "";
   position: absolute;
-  top: 49.5cqh;
   left: 0;
-  width: calc(var(--seam) + 8cqh);
-  height: 110%;
+  top: 50%;
+  width: var(--diagonal);
+  --edge-angle: calc(-1 * atan2(50cqh, 50cqw));
+  height: 4px;
+  transform-origin: left top;
+  transform: rotate(var(--edge-angle));
+  background: linear-gradient(#fbe2ac, #b28449 42%, #42101a 58%, #8d6234);
+}
+.wing::after { transform: scaleY(-1) rotate(var(--edge-angle)); }
+
+.lower-flap {
+  inset: 50% 0 0;
+  transform-origin: bottom;
+  filter: drop-shadow(0 -7px 9px #20000566);
+}
+.lower-flap .half { overflow: hidden; }
+.lower-flap .half::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--diagonal);
+  height: 110cqh;
   transform-origin: top left;
   transform: rotate(var(--slope));
   background: radial-gradient(ellipse at top left, #a4102588, #2a0108a1 59%), var(--velvet);
   background-blend-mode: normal, screen, luminosity, normal;
-  box-shadow: 0 -5px 20px #1f000885, 0 -1px #bda37399, inset 0 2px 3px #ffc08b50;
+  box-shadow: 0 -1px #e8bd7799, inset 0 2px 3px #ffc08b50;
 }
-
-.wing::after {
+.lower-flap .half::after {
   content: "";
   position: absolute;
   --corner: min(59cqw, 48cqh);
@@ -80,14 +113,19 @@ main:not([data-stage="open"]) .sound {
 }
 
 .hinge {
-  position: absolute;
   inset: 0 0 auto;
   height: 50cqh;
   transform-origin: top;
-  filter: drop-shadow(0 14px 15px #210006c7);
 }
 
+/* Keep the velvet's shadow independent of the moving silk. */
 .flap {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 14px 15px #210006c7);
+}
+.flap::before {
+  content: "";
   position: absolute;
   inset: 0;
   clip-path: polygon(0 0,100% 0,100% 30%,50% 100%,0 30%);
@@ -137,30 +175,31 @@ main:not([data-stage="open"]) .sound {
   background: radial-gradient(circle at 45% 35%, white, #efdfbd 31%, #a07d49 56%, transparent 65%) left / 7px 7px;
 }
 
-.loop {
+/* Both surfaces sample the same gold-edged satin. The two masks meet
+   along the existing fold, with a small overlap for subpixel rounding. */
+.ribbon {
   position: absolute;
-  left: -0.5px;
+  left: -.5px;
   top: calc(100% - var(--bow) * .125);
   width: calc(var(--bow) * .5 + .5px);
   height: calc(var(--bow) * 2 / 3);
-  background: url("/art/ribbon.webp") right center / 200% 100% no-repeat;
   transform-origin: 0 18.75%;
-  filter: url("#ruby-satin") drop-shadow(2px 9px 7px #1c0006ba);
+  perspective: calc(1.6 * var(--bow));
+  perspective-origin: 0 18.75%;
+  filter: drop-shadow(2px 9px 7px #1c0006ba);
 }
-
-.satin {
+.loop, .tail {
   position: absolute;
-  left: 0;
-  top: calc(100% - var(--bow) * .059);
-  width: 105%;
-  height: calc(var(--bow) * .118);
-  border-block: 2px solid #cfb580;
-  background:
-    linear-gradient(100deg, #1e00087a, transparent 34%, #ffb69933 66%, transparent),
-    linear-gradient(#40020c, #d92940 9%, #890416 24%, #390007 66%, #b6142b 87%, #370006);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, min(5cqw, 5cqh) 50%);
-  transform-origin: left;
-  opacity: 0;
+  inset: 0;
+  background: url("/art/ribbon.webp") right center / 200% 100% no-repeat;
+  filter: url("#ruby-satin");
+  transform-origin: 6.5% 30%;
+}
+.loop {
+  clip-path: polygon(0 0, 100% 0, 100% 44.4%, 47% 44.4%, 35% 39%, 9% 31.8%, 6% 36.4%, 0 36.4%);
+}
+.tail {
+  clip-path: polygon(6% 35.6%, 9% 31%, 35% 38.3%, 47% 43.8%, 100% 43.8%, 100% 100%, 6% 100%);
 }
 
 .brooch {
@@ -246,38 +285,74 @@ main:not([data-stage="open"]) .sound {
   animation: ascend linear both;
 }
 
-/* All times are relative to the initial tap. A second tap bypasses the sequence. */
+/* Each side keeps its loop and tail on the same moving ribbon. Pull
+   the tips taut, roll the silk through the clasp, then open the folds. */
 [data-stage="opening"] .cover { animation: unseal 6.55s both; }
 [data-stage="opening"] .open-hint { animation: vanish .3s both; }
-[data-stage="opening"] .loop { animation: untie 1.55s cubic-bezier(.46,0,.38,1) both; }
-[data-stage="opening"] .satin { animation: pull 1.95s ease-in-out both; }
-[data-stage="opening"] .hinge { animation: lift 1.37s 1.79s cubic-bezier(.55,.05,.3,1) both; }
-[data-stage="opening"] .wing { animation: part 1.45s 2.91s cubic-bezier(.55,0,.3,1) both; }
-[data-stage="opening"] .wording { animation: appear 1.65s 4.38s ease-out both; }
-[data-stage="opening"] .chiffon { animation: appear 1s 5.25s ease-out both; }
+[data-stage="opening"] .ribbon {
+  animation: draw-free 2.43s ease-in-out both,
+             pull-away .95s 1.48s cubic-bezier(.45,0,.58,1) both;
+}
+[data-stage="opening"] .loop { animation: release-loop 2.43s ease-in-out both; }
+[data-stage="opening"] .tail { animation: tension 1.65s ease-in-out both; }
+[data-stage="opening"] .brooch { animation: clasp 2.15s both; }
+[data-stage="opening"] .pendant { transform-origin: top; animation: swing 2.35s both; }
+[data-stage="opening"] .hinge { animation: lift var(--unfold) 2.32s; }
+[data-stage="opening"] .lower-flap { animation: lower var(--unfold) 2.41s; }
+[data-stage="opening"] .side-panel { animation: unfold var(--unfold) 2.5s; }
+[data-stage="opening"] .wording { animation: appear 1.65s 4.24s ease-out both; }
+[data-stage="opening"] .chiffon { animation: appear 1s 5.13s ease-out both; }
 
 @keyframes unseal { 0%, 97% { opacity: 1; } to { opacity: 0; } }
 @keyframes vanish { to { opacity: 0; } }
 @keyframes gleam { from { opacity: .45; } to { opacity: 1; } }
-@keyframes untie {
+@keyframes release-loop {
   0% { transform: none; }
-  32% { transform: scale(1.13,.95) rotate(-7deg); }
-  62% { opacity: 1; transform: rotate(-18deg) scale(1.38,.68); }
-  92%,100% { opacity: 0; transform: rotate(-25deg) scale(1.9,.09); }
+  14% {
+    transform: translate(0, -2%) rotate(-5deg) rotateY(-7deg) rotateX(-12deg);
+    animation-timing-function: cubic-bezier(.4,0,.3,1);
+  }
+  60% {
+    transform: translate(-5%, -9%) rotate(6deg) rotateY(35deg) rotateX(70deg);
+    animation-timing-function: cubic-bezier(.52,0,.33,1);
+  }
+  86% { transform: translate(0, -10%) rotate(-5deg) rotateY(146deg) rotateX(61deg); }
+  100% { transform: translate(0, -10%) rotate(-29deg) rotateY(161deg) rotateX(39deg); }
 }
-@keyframes pull {
-  0%,30% { opacity: 0; transform: scale(.32,.36); }
-  52% { opacity: .8; }
-  66% { opacity: 1; transform: scale(1,1); }
-  100% { opacity: 1; transform: translateX(102%); }
+@keyframes tension {
+  0% { transform: none; }
+  21% {
+    transform: translate(0, -1%) rotate(4deg) rotateX(-8deg);
+    animation-timing-function: cubic-bezier(.39,0,.32,1);
+  }
+  100% { transform: translate(-11%, -11%) rotate(-46deg) rotateX(13deg); }
 }
-@keyframes lift {
-  0% { transform: rotateX(0); }
-  75% { opacity: 1; }
-  100% { transform: rotateX(155deg); opacity: 0; }
+@keyframes draw-free {
+  0%, 12% { transform: none; }
+  64% { transform: translateY(0) rotate(-5deg) scaleX(1.23); }
+  78% { transform: translateY(-3%) rotate(1deg) scaleX(1.26); }
+  100% { transform: translateY(13%) rotate(14deg) scaleX(1); }
 }
-@keyframes part { to { translate: var(--outward, 102%) 0; } }
-.wing.left { --outward: -101%; }
+@keyframes pull-away {
+  to { translate: calc(50cqw + var(--bow) * .45) 0; }
+}
+
+@keyframes clasp {
+  0%, 100% { transform: translate(-50%, -50%); }
+  18% { transform: translate(-50%, -53%) scale(1.085) rotate(-4deg); }
+  63% { transform: translate(-50%, -51%) scale(1.04) rotate(3deg); }
+  81% { transform: translate(-50%, -49%) scale(.98) rotate(-1deg); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(19deg); }
+  54% { transform: rotate(-15deg); }
+  78% { transform: rotate(8deg); }
+}
+@keyframes lift { to { transform: rotateX(90deg); } }
+@keyframes lower { to { transform: rotateX(-90deg); } }
+@keyframes unfold { to { transform: rotateY(var(--turn)); } }
+
 @keyframes appear {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }

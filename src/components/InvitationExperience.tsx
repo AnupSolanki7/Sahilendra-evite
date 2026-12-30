@@ -57,15 +57,21 @@ function Envelope() {
           </filter>
         </defs>
       </svg>
-      <span className="wing left" />
-      <span className="wing right" />
+      <span className="side-panel left"><span className="wing" /></span>
+      <span className="side-panel right"><span className="wing" /></span>
+      <span className="lower-flap">
+        <span className="half left" />
+        <span className="half right" />
+      </span>
       <span className="hinge">
         <span className="flap" />
         {["left", "right"].map(side => (
           <span className={`half ${side}`} key={side}>
             <span className="edging" />
-            <span className="satin" />
-            <span className="loop" />
+            <span className="ribbon">
+              <span className="tail" />
+              <span className="loop" />
+            </span>
           </span>
         ))}
         <span className="brooch">
@@ -90,7 +96,7 @@ function Pearls() {
           left: (i * 37 % 101) + "%",
           width: (4 + i * 17 % 23) + "px",
           "--sway": ((i % 2 ? 1 : -1) * (24 + i * 47 % 90)) + "px",
-          animationDelay: (3.52 + (i * 23 % 67) / 52) + "s",
+          animationDelay: (3.68 + (i * 23 % 67) / 54) + "s",
           animationDuration: (1.42 + (i * 11 % 31) / 37) + "s",
         } as CSSProperties} />
       ))}
