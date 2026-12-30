@@ -35,54 +35,63 @@ function Soundtrack() {
   );
 }
 
-// Both sides of the hinged flap pivot along the top of the envelope.
-// The back sits below the letter, while the pocket and seal sit above it.
-function Flap({ inside = false }: { inside?: boolean }) {
+function Envelope() {
   return (
-    <span className="hinge">
-      <span className="flap">
-        <span className="seam left" />
-        <span className="seam right" />
-        {!inside && <span className="peacocks"><i className="glint" /></span>}
+    <span className="envelope" aria-hidden="true">
+      {/* Tint only the satin so the original gold piping keeps its colour. */}
+      <svg width="0" height="0" className="ribbon-filter">
+        <defs>
+          <filter id="ruby-satin" colorInterpolationFilters="sRGB">
+            <feColorMatrix in="SourceGraphic" result="satin" values="
+              0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0 0
+              -15 0 15 0 0" />
+            <feColorMatrix in="SourceGraphic" values="
+              0 0 1.31 0 .055
+              .4 .6 -.28 0 0
+              .45 .4 -.09 0 0
+              0 0 0 1 0" />
+            <feComposite in2="satin" operator="in" />
+            <feComposite in2="SourceGraphic" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+      <span className="wing left" />
+      <span className="wing right" />
+      <span className="hinge">
+        <span className="flap" />
+        {["left", "right"].map(side => (
+          <span className={`half ${side}`} key={side}>
+            <span className="edging" />
+            <span className="satin" />
+            <span className="loop" />
+          </span>
+        ))}
+        <span className="brooch">
+          <svg viewBox="0 0 100 100">
+            <text x="37" y="56">{initials[0]}</text>
+            <text x="55" y="68">{initials[1]}</text>
+          </svg>
+          <span className="pendant" />
+        </span>
       </span>
+      <span className="open-hint">Tap to Open</span>
     </span>
   );
 }
 
-function EnvelopeFront() {
+// A deterministic spread keeps server and client markup identical.
+function Pearls() {
   return (
-    <>
-      <span className="pocket">
-        <span className="fold left" />
-        <span className="fold right" />
-        <span className="inscription">
-          <span className="names script"><ScriptText text={coupleName} /></span>
-        </span>
-        <span className="open-hint">Tap to Open</span>
-        <i className="glint" />
-      </span>
-      <Flap />
-      <span className="seal">
-        <svg viewBox="0 0 100 100">
-          <text x="38" y="55">{initials[0]}</text>
-          <text x="56" y="68">{initials[1]}</text>
-        </svg>
-        <i className="glint" />
-      </span>
-    </>
-  );
-}
-
-function GoldDust() {
-  return (
-    <span className="gold-dust" aria-hidden="true">
-      {Array.from({ length: 42 }, (_, i) => (
-        <i key={i} style={{
+    <span className="pearls" aria-hidden="true">
+      {Array.from({ length: 64 }, (_, i) => (
+        <span key={i} style={{
           left: (i * 37 % 101) + "%",
-          width: (2 + i * 17 % 6) + "px",
+          width: (4 + i * 17 % 23) + "px",
           "--sway": ((i % 2 ? 1 : -1) * (24 + i * 47 % 90)) + "px",
-          animationDelay: (2.13 + (i * 23 % 67) / 75) + "s",
-          animationDuration: (1.45 + (i * 11 % 31) / 45) + "s",
+          animationDelay: (3.52 + (i * 23 % 67) / 52) + "s",
+          animationDuration: (1.42 + (i * 11 % 31) / 37) + "s",
         } as CSSProperties} />
       ))}
     </span>
@@ -94,7 +103,6 @@ export default function InvitationExperience({ children }: { children: ReactNode
   const [playback, setPlayback] = useState(0);
   const cover = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLElement>(null);
-  const envelope = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (stage === "open") card.current?.focus({ preventScroll: true });
@@ -104,26 +112,14 @@ export default function InvitationExperience({ children }: { children: ReactNode
     }
     if (stage === "opening") {
       // Keep the invitation usable if animations are disabled or interrupted.
-      const timer = window.setTimeout(() => setStage("open"), 5400);
+      const timer = window.setTimeout(() => setStage("open"), 7200);
       return () => window.clearTimeout(timer);
     }
   }, [stage, playback]);
 
   function open() {
     const skip = stage === "opening" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (skip || !card.current || !envelope.current) {
-      setStage("open");
-      return;
-    }
-
-    // Fit the real invitation inside the pocket. Measure once on tap so the
-    // CSS animation can use transforms throughout, even on a short screen.
-    const sleeve = envelope.current.getBoundingClientRect();
-    const page = card.current.getBoundingClientRect();
-    const scale = .94 * Math.min(sleeve.width / page.width, sleeve.height / page.height);
-    card.current.style.setProperty("--letter-scale", String(scale));
-    card.current.style.setProperty("--letter-top", (sleeve.top + .03 * sleeve.height - page.top) + "px");
-    setStage("opening");
+    setStage(skip ? "open" : "opening");
   }
 
   function replay() {
@@ -138,11 +134,6 @@ export default function InvitationExperience({ children }: { children: ReactNode
     <main data-stage={stage}>
       {wedding.soundtrack && <Soundtrack />}
       {stage !== "open" && (
-        <div className="sleeve-back" aria-hidden="true">
-          <div className="envelope"><Flap inside /></div>
-        </div>
-      )}
-      {stage !== "open" && (
         <button
           ref={cover}
           className="cover"
@@ -154,8 +145,8 @@ export default function InvitationExperience({ children }: { children: ReactNode
             if (e.target === e.currentTarget && e.animationName === "unseal") setStage("open");
           }}
         >
-          <span className="envelope" ref={envelope} aria-hidden="true"><EnvelopeFront /></span>
-          {stage === "opening" && <GoldDust />}
+          <Envelope />
+          {stage === "opening" && <Pearls />}
         </button>
       )}
       <article key={playback} inert={stage === "opening"} className="invitation" tabIndex={-1} ref={card} aria-labelledby="couple">

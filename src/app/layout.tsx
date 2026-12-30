@@ -28,14 +28,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN">
       <head>
         <link rel="preload" href="/art/velvet.webp" as="image" />
-        <link rel="preload" href="/art/zardozi.webp" as="image" />
+        <link rel="preload" href="/art/ribbon.webp" as="image" />
       </head>
       <body>
         <noscript>
           <style>{`
             html, body { overflow: auto !important; }
-            .cover, .sleeve-back, .sound, .foil, .countdown, .replay, .rsvp form, .rsvp small, .gallery button, .date-section button { display: none !important; }
-            .invitation { visibility: visible !important; height: auto !important; }
+            .cover, .sound, .foil, .countdown, .replay, .rsvp form, .rsvp small, .gallery button, .date-section button { display: none !important; }
+            .invitation { visibility: visible !important; }
           `}</style>
         </noscript>
         {children}

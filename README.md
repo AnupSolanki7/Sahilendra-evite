@@ -1,6 +1,6 @@
 # Sahilendra Evite
 
-A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the ruby and gold seal to lift the velvet flap and reveal the invitation. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
+A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the pearl monogram to untie the satin bow. The red velvet flap lifts, the two folds part and pearls rise to reveal the invitation. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
 
 Guests can play an original instrumental, scratch or tap the gold heart, save the ceremony in Google Calendar or download the full itinerary, swipe through photos, check the countdown, find directions and prepare a WhatsApp RSVP. The replay control returns to the envelope.
 
@@ -40,7 +40,7 @@ Serve `out/` at the domain root. The static export includes the calendar file at
 
 ## Implementation
 
-- [InvitationExperience.tsx](src/components/InvitationExperience.tsx) and [stationery.css](src/app/stationery.css) control the envelope folds, seal, card and gold sparkles, audio, skip and replay.
+- [InvitationExperience.tsx](src/components/InvitationExperience.tsx) and [stationery.css](src/app/stationery.css) control the envelope folds, bow, monogram, pearls, audio, skip and replay. The ribbon filter tints the original satin red while preserving its gold piping. The velvet uses the original embossed texture as a luminance layer.
 - [page.tsx](src/app/page.tsx) and [globals.css](src/app/globals.css) define the invitation sections and responsive layout.
 - [DateReveal.tsx](src/components/DateReveal.tsx) draws the scratchable foil and opens the calendar choices.
 - [GuestFeatures.tsx](src/components/GuestFeatures.tsx) includes the gallery, countdown and RSVP.
