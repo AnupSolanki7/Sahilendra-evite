@@ -59,7 +59,7 @@ export function Gallery() {
   );
 }
 
-const target = Date.parse(wedding.ceremony.startsAt);
+const target = Date.parse(wedding.arrival.startsAt);
 const units = ["days", "hours", "minutes", "seconds"] as const;
 
 export function Countdown() {

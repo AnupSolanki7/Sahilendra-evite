@@ -1,4 +1,4 @@
-import type { Celebration } from "../data/wedding";
+import type { Celebration, Venue, wedding } from "../data/wedding";
 
 function timestamp(date: Date) {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
@@ -27,19 +27,23 @@ function fold(line: string) {
   return [...parts, part].join("\r\n");
 }
 
-function endTime(start: Date, minutes: number) {
-  return new Date(start.valueOf() + minutes * 60_000);
+function location(venue: Venue) {
+  return `${venue.name}, ${venue.address}`;
 }
 
-export function googleCalendarUrl(couple: string, event: Celebration) {
-  const { startsAt, name, venue, dressCode } = event;
-  const start = new Date(startsAt);
+function details(event: Celebration) {
+  return [event.description, event.venue?.mapUrl].filter(Boolean).join("\n");
+}
+
+export function googleCalendarUrl(couple: string, event: typeof wedding.arrival) {
+  const start = new Date(event.startsAt);
+  const end = new Date(event.endsAt);
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: `${couple} · ${name}`,
-    dates: `${timestamp(start)}/${timestamp(endTime(start, event.durationMinutes))}`,
-    location: [venue.name, venue.district, venue.city].join(", "),
-    details: `Attire · ${dressCode}\n${venue.mapUrl}`,
+    text: `${couple} · Wedding · ${event.name}`,
+    dates: `${timestamp(start)}/${timestamp(end)}`,
+    location: location(event.venue),
+    details: details(event),
   });
   return `https://calendar.google.com/calendar/render?${params}`;
 }
@@ -54,17 +58,20 @@ export function makeCalendar(name: string, events: Celebration[]) {
     "X-WR-CALNAME:" + escapeText(name),
   ];
 
-  for (const { id, startsAt, durationMinutes, venue, dressCode, name: title } of events) {
-    const start = timestamp(new Date(startsAt));
+  for (const event of events) {
+    const { id, startsAt, endsAt, venue, timeLabel } = event;
+    const dateOnly = !startsAt.includes("T");
+    const start = dateOnly ? startsAt.replaceAll("-", "") : timestamp(new Date(startsAt));
+    const summary = [name, event.name, timeLabel].filter(Boolean).join(" · ");
     lines.push(
       "BEGIN:VEVENT",
       `UID:${id}-${start}@sahilendra-evite`,
       `DTSTAMP:${created}`,
-      `DTSTART:${start}`,
-      "DTEND:" + timestamp(endTime(new Date(startsAt), durationMinutes)),
-      "SUMMARY:" + escapeText(`${name} · ${title}`),
-      "LOCATION:" + escapeText([venue.name, venue.district, venue.city].join(", ")),
-      "DESCRIPTION:" + escapeText(`Attire · ${dressCode}\n${venue.mapUrl}`),
+      ...(dateOnly ? [`DTSTART;VALUE=DATE:${start}`, "TRANSP:TRANSPARENT"] : [`DTSTART:${start}`]),
+      ...(endsAt ? ["DTEND:" + timestamp(new Date(endsAt))] : []),
+      "SUMMARY:" + escapeText(summary),
+      ...(venue ? ["LOCATION:" + escapeText(location(venue))] : []),
+      "DESCRIPTION:" + escapeText(details(event)),
       "END:VEVENT",
     );
   }

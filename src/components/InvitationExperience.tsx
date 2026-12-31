@@ -158,8 +158,10 @@ export default function InvitationExperience({ children }: { children: ReactNode
       <article key={playback} inert={stage === "opening"} className="invitation" tabIndex={-1} ref={card} aria-labelledby="couple">
         {children}
         <footer>
-          <p>We can’t wait to celebrate with you!</p>
+          <p>{wedding.closing}</p>
+          <p>With love,</p>
           <p className="signature script"><ScriptText text={coupleName} /></p>
+          <p>and {wedding.families}.</p>
           <button className="replay text-link" type="button" onClick={replay}>
             <Icon name="replay" /> Replay invitation
           </button>

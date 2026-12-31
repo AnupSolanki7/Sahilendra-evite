@@ -1,9 +1,7 @@
-// Demo copy from wedding-demo, with the events moved forward a year.
-// Use ISO dates with the venue's UTC offset. Replace area links with confirmed pins.
 export type Venue = {
   name: string;
-  district: string;
   city: string;
+  address: string;
   mapUrl: string;
   embedUrl?: string;
 };
@@ -12,79 +10,130 @@ export type Celebration = {
   id: string;
   name: string;
   description: string;
+  // An ISO date alone means that no exact time has been announced.
   startsAt: string;
-  durationMinutes: number;
-  dressCode: string;
-  venue: Venue;
+  endsAt?: string;
+  timeLabel?: string;
+  onwards?: boolean;
+  venue?: Venue;
 };
 
-const orchid: Venue = {
-  name: "Royal Orchid Banquet & Lawns",
-  district: "Baner",
-  city: "Pune",
-  mapUrl: "https://maps.google.com/?q=Baner,+Pune",
-  embedUrl: "https://www.google.com/maps?q=Baner%2C%20Pune&output=embed",
+const area = "Mira Road (East), Thane, Maharashtra 401107, India";
+const venue: Venue = {
+  name: "Lakshmi Garden",
+  city: "Mira Road (East)",
+  address: "Near Rasaj Building, Seven Square School and MBMC Garden, Mira Road (East), Thane, Maharashtra – 401107, India.",
+  // Show the locality and offer a venue search until the family confirms the pin.
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Lakshmi Garden, Seven Square School, " + area),
+  embedUrl: "https://www.google.com/maps?q=" + encodeURIComponent(area) + "&output=embed",
 };
 
-const ceremony: Celebration = {
-  id: "vaidik-vivah",
-  name: "Vaidik Vivah",
-  description: "Join us as we take seven steps together around the sacred fire.",
-  startsAt: "2027-12-05T12:05:00+05:30",
-  durationMinutes: 60,
-  dressCode: "Maharashtrian Elegance",
-  venue: orchid,
-};
+const varmalaTime = "2027-01-25T19:00:00+05:30";
+
+// The invitation, countdown and Save the Date all start at guest arrival.
+const arrival = {
+  id: "guest-welcome",
+  name: "Guest Welcome",
+  description: "Join us as we begin our wedding celebrations.",
+  startsAt: "2027-01-25T18:00:00+05:30",
+  endsAt: varmalaTime,
+  onwards: true,
+  venue,
+} satisfies Celebration;
+
+const events: Celebration[] = [
+  arrival,
+  {
+    id: "varmala",
+    name: "Varmala Ceremony",
+    description: "Witness the exchange of garlands as we begin our journey together.",
+    startsAt: varmalaTime,
+    venue,
+  },
+  {
+    id: "vaidik-vivah",
+    name: "Vaidik Vivah",
+    description: "Join us for the sacred rituals and seven steps around the holy fire.",
+    startsAt: "2027-01-26T00:00:00+05:30",
+    onwards: true,
+    venue,
+  },
+  {
+    id: "vidai",
+    name: "Vidai",
+    description: "A heartfelt farewell and the beginning of a beautiful new chapter.",
+    startsAt: "2027-01-26",
+    timeLabel: "Morning",
+    venue,
+  },
+];
 
 export const wedding = {
-  couple: { bride: "Ananya", groom: "Rohan", brideParents: "", groomParents: "" },
+  couple: {
+    groom: {
+      name: "Shailendra",
+      fullName: "Shailendra Kumar Gupta",
+      parents: "Son of Mr. Anil Kumar Gupta & Mrs. Sangeeta Gupta",
+      hometown: "Singhapur, Saripur, Bhadohi",
+      blessing: "May Lord Vishnu, bearer of the Garuda emblem, the lotus-eyed Lord Hari, bestow auspiciousness upon us.",
+    },
+    bride: {
+      name: "Shweta",
+      fullName: "Shweta Gupta",
+      parents: "Daughter of Mr. Mukesh Gupta & Mrs. Reena Gupta",
+      hometown: "Kaliyabad, Azamgarh",
+      blessing: "Salutations to Goddess Narayani, the embodiment of auspiciousness, fulfiller of all purposes, protector and divine Mother Gauri.",
+    },
+  },
   timeZone: "Asia/Kolkata",
-  country: "India",
   // International number, digits only. An empty value opens the recipient picker.
   whatsapp: "",
   soundtrack: "/midnight.mp3",
-  welcome: "With the blessings of our families, we invite you to our wedding. From the first splash of haldi to the last dance, we’d love to share every moment with you.",
-  menu: "Come hungry for a wedding feast with our favourite Maharashtrian dishes and something sweet. Please tell us about any dietary needs in your RSVP.",
-  travel: "The Haldi is in Lonavala and the wedding is in Pune. Please allow time to travel between the two cities.",
-  stay: "For a short journey to the wedding, we suggest staying in Baner. Let us know if you’d like help choosing a place nearby.",
-  gifts: "Your presence and blessings are the only gifts we wish for.",
+  invocation: "Shri Ganeshaya Namah",
+  welcome: "With the divine blessings of Maa Vindhyavasini, Baba Vishwanath Ji and Maa Annapurna Ji, and the love of our families, we invite you to celebrate our wedding. From the first splash of Haldi to the sacred seven steps, we would love to share every moment with you.",
+  menu: "Join us for a delightful multi-cuisine wedding feast and sweet treats.",
+  travel: "To be confirmed.",
+  stay: "To be confirmed.",
+  gifts: "To be confirmed.",
+  closing: "Two hearts, two families, one beautiful beginning. Thank you for being part of our special day.",
+  families: "the Gupta families",
   photos: [
     { src: "/art/aisle.webp", position: "50% 50%", alt: "An Indian bride and groom walking under a canopy of ivory flowers" },
     { src: "/art/portrait.webp", position: "50% 30%", alt: "The couple sharing a quiet moment beneath the palace arches" },
     { src: "/art/flowers.webp", position: "50% 50%", alt: "Wedding rings and rose garlands in the glow of a diya" },
   ],
-  ceremony,
-  events: [
+  arrival,
+  events,
+  preWedding: [
     {
       id: "haldi",
-      name: "Haldi Ceremony",
-      description: "A little turmeric, a lot of laughter and a very good reason to wear yellow.",
-      startsAt: "2027-12-04T18:30:00+05:30",
-      durationMinutes: 60,
-      dressCode: "Traditional Yellow",
-      venue: {
-        name: "Sunrise Meadows Resort",
-        district: "Lakeview Road",
-        city: "Lonavala",
-        mapUrl: "https://maps.google.com/?q=Lonavala",
-      },
+      name: "Haldi",
+      description: "A little turmeric, a lot of laughter and a beautiful celebration in pastels.",
+      theme: "A Celebration in Pastels",
+      dressCode: "Pastel yellow, pastel orange, pastel pink and white.",
+      dates: [
+        { side: "Bride", date: "2027-01-23" },
+        { side: "Groom", date: "2027-01-24" },
+      ],
     },
-    ceremony,
     {
-      id: "varmala",
-      name: "Varmala Ceremony",
-      description: "Gather close for the exchange of garlands and stay for dinner.",
-      startsAt: "2027-12-05T18:00:00+05:30",
-      durationMinutes: 60,
-      dressCode: "Festive Glamour",
-      venue: orchid,
+      id: "mehendi",
+      name: "Mehendi",
+      description: "Let the colours of the peacock and the artistry of henna bring our celebrations to life.",
+      theme: "Shades of the Peacock",
+      dressCode: "Suggested shades include royal blue, emerald green, teal, turquoise and purple.",
+      dates: [
+        { side: "Bride", date: "2027-01-24" },
+        { side: "Groom", date: "2027-01-24" },
+      ],
     },
-  ] satisfies Celebration[],
+  ],
+  preWeddingNote: "Pre-wedding times and venues are yet to be confirmed.",
 };
 
-const { bride, groom } = wedding.couple;
-export const coupleName = `${bride} & ${groom}`;
-export const initials = [bride.trim()[0], groom.trim()[0]];
+const { groom, bride } = wedding.couple;
+export const coupleName = `${groom.name} & ${bride.name}`;
+export const initials = [groom.name[0], bride.name[0]];
 
 export function formatDate(iso: string, options: Intl.DateTimeFormatOptions) {
   return new Intl.DateTimeFormat("en-GB", {
@@ -96,3 +145,14 @@ export function formatDate(iso: string, options: Intl.DateTimeFormatOptions) {
 export const eventDate = (iso: string) => formatDate(iso, { dateStyle: "full" });
 export const eventTime = (iso: string) =>
   formatDate(iso, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+
+// Include separate date reminders for each family without guessing times or venues.
+export const calendarEvents: Celebration[] = [
+  ...wedding.preWedding.flatMap(event => event.dates.map(({ side, date }) => ({
+    id: event.id + "-" + side.toLowerCase(),
+    name: `${event.name} · ${side}’s Side`,
+    startsAt: date,
+    description: `${event.description}\n${event.theme} — ${event.dressCode}\n${wedding.preWeddingNote}`,
+  }))),
+  ...wedding.events,
+];

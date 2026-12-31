@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { coupleName, eventDate, eventTime, wedding, type Venue } from "@/data/wedding";
 import InvitationExperience from "@/components/InvitationExperience";
 import { Heading, HeartRule, Icon } from "@/components/Ornaments";
@@ -5,21 +6,19 @@ import { Countdown, Gallery, RSVP } from "@/components/GuestFeatures";
 import DateReveal from "@/components/DateReveal";
 
 function Introduction() {
-  const { bride, groom, brideParents, groomParents } = wedding.couple;
+  const { groom, bride } = wedding.couple;
   return (
     <header className="hero">
       <div className="sky" aria-hidden="true" />
       <div className="wording">
-        <p>We’re getting married!</p>
+        <p>{wedding.invocation}<br />We’re getting married!</p>
         <HeartRule />
         <h1 className="script" id="couple" aria-label={coupleName}>
-          <span>{bride}</span>
-          {brideParents && <small>Daughter of {brideParents}</small>}
+          <span>{groom.name}</span>
           <span className="join">&amp;</span>
-          <span>{groom}</span>
-          {groomParents && <small>Son of {groomParents}</small>}
+          <span>{bride.name}</span>
         </h1>
-        <a className="scroll" href="#welcome">Scroll <Icon name="down" /></a>
+        <a className="scroll" href="#welcome">Scroll to celebrate with us. <Icon name="down" /></a>
       </div>
       <div className="chiffon" aria-hidden="true" />
     </header>
@@ -30,9 +29,10 @@ function Address({ venue }: { venue: Venue }) {
   return (
     <>
       <h3>{venue.name}</h3>
-      <p>{venue.district}, {venue.city}, {wedding.country}</p>
+      <p>{venue.address}</p>
+      <p>The map shows the area. The exact pin is yet to be confirmed.</p>
       {venue.embedUrl && (
-        <iframe className="map" title={`Map of ${venue.district}, ${venue.city}`}
+        <iframe className="map" title={`Map of the ${venue.city} area`}
           src={venue.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       )}
       <a className="text-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
@@ -43,29 +43,34 @@ function Address({ venue }: { venue: Venue }) {
 }
 
 function Schedule() {
-  const day = eventDate(wedding.ceremony.startsAt);
-  const weddingDay = wedding.events.filter(event => eventDate(event.startsAt) === day);
-  const earlier = wedding.events.filter(event => eventDate(event.startsAt) !== day);
+  const days = Map.groupBy(wedding.events, event => eventDate(event.startsAt));
   return (
     <>
       <section>
         <Heading icon="clock">Program Timeline</Heading>
-        <p className="day">{day}</p>
-        <ol className="timeline">
-          {weddingDay.map(event => (
-            <li key={event.id}>
-              <time dateTime={event.startsAt}>{eventTime(event.startsAt)}</time>
-              <div>
-                <h3>{event.name}</h3>
-                <p>{event.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        {Array.from(days, ([day, events]) => (
+          <Fragment key={day}>
+            <p className="day">{day}</p>
+            <ol className="timeline">
+              {events.map(event => (
+                <li key={event.id}>
+                  <time dateTime={event.startsAt}>
+                    {event.timeLabel ?? eventTime(event.startsAt)}
+                    {event.onwards && <><br />onwards</>}
+                  </time>
+                  <div>
+                    <h3>{event.name}</h3>
+                    <p>{event.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Fragment>
+        ))}
       </section>
       <section>
         <Heading icon="pin">Venue</Heading>
-        <Address venue={wedding.ceremony.venue} />
+        <Address venue={wedding.arrival.venue} />
       </section>
       <section>
         <Heading icon="menu">Menu</Heading>
@@ -74,28 +79,30 @@ function Schedule() {
       <section>
         <Heading icon="shirt">Dress Code</Heading>
         <dl>
-          {wedding.events.map(event => (
+          {wedding.preWedding.map(event => (
             <div key={event.id}>
-              <dt>{event.name}</dt>
+              <dt>{event.name} — {event.theme}</dt>
               <dd>{event.dressCode}</dd>
             </div>
           ))}
         </dl>
       </section>
-      {earlier.length > 0 && (
-        <section>
-          <Heading icon="party">Pre-Wedding Events</Heading>
-          {earlier.map(event => (
-            <div className="pre-wedding" key={event.id}>
-              <p className="day">{eventDate(event.startsAt)}</p>
-              <h3>{event.name}</h3>
-              <time dateTime={event.startsAt}>{eventTime(event.startsAt)}</time>
-              <p>{event.description}</p>
-              <Address venue={event.venue} />
-            </div>
-          ))}
-        </section>
-      )}
+      <section>
+        <Heading icon="party">Pre-Wedding Events</Heading>
+        {wedding.preWedding.map(event => (
+          <div className="pre-wedding" key={event.id}>
+            <p className="day">{event.name}</p>
+            {event.dates.map(({ side, date }) => (
+              <Fragment key={side}>
+                <h3>{side}’s Side</h3>
+                <time dateTime={date}>{eventDate(date)}</time>
+              </Fragment>
+            ))}
+            <p>{event.description}</p>
+          </div>
+        ))}
+        <p>{wedding.preWeddingNote}</p>
+      </section>
     </>
   );
 }
@@ -110,6 +117,16 @@ export default function Home() {
         <div id="welcome">
           <HeartRule />
           <p>{wedding.welcome}</p>
+          {[wedding.couple.groom, wedding.couple.bride].map(person => (
+            <Fragment key={person.fullName}>
+              <p>
+                <strong>{person.fullName}</strong><br />
+                {person.parents}<br />
+                {person.hometown}
+              </p>
+              <p>{person.blessing}</p>
+            </Fragment>
+          ))}
           <HeartRule />
         </div>
         <DateReveal />

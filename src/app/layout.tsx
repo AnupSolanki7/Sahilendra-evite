@@ -8,8 +8,8 @@ import "./globals.css";
 import "./stationery.css";
 
 const title = `${coupleName} · Wedding Invitation`;
-const date = formatDate(wedding.ceremony.startsAt, { dateStyle: "long" });
-const description = `Join us for the wedding of ${coupleName} on ${date} in ${wedding.ceremony.venue.city}.`;
+const date = formatDate(wedding.arrival.startsAt, { dateStyle: "long" });
+const description = `Join us for the wedding of ${coupleName} on ${date} in ${wedding.arrival.venue.city}.`;
 
 export const metadata: Metadata = {
   title,

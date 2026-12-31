@@ -5,7 +5,7 @@ import { coupleName, eventDate, eventTime, formatDate, wedding } from "@/data/we
 import { googleCalendarUrl } from "@/lib/calendar";
 import { Heading, Icon } from "./Ornaments";
 
-const { startsAt } = wedding.ceremony;
+const { startsAt } = wedding.arrival;
 const width = 540;
 const height = 480;
 const outline = "M270 476C228 429 4 302 4 151C4 -8 191 -44 270 80C349 -44 536 -8 536 151C536 302 312 429 270 476Z";
@@ -69,9 +69,13 @@ function SaveDate() {
           <button className="close" type="button" aria-label="Close calendar options"
             onClick={() => dialog.current?.close()}><Icon name="close" /></button>
           <h3 id="save-heading">Save the Date</h3>
-          <p>{eventDate(startsAt)}</p>
-          <a href={googleCalendarUrl(coupleName, wedding.ceremony)} target="_blank" rel="noopener noreferrer">
-            <Icon name="calendar" /> Google Calendar · Wedding
+          <p>
+            {eventDate(startsAt)}<br />
+            {eventTime(startsAt)} IST onwards<br />
+            {wedding.arrival.venue.name}, {wedding.arrival.venue.city}
+          </p>
+          <a href={googleCalendarUrl(coupleName, wedding.arrival)} target="_blank" rel="noopener noreferrer">
+            <Icon name="calendar" /> Google Calendar · Guest Welcome
           </a>
           <a href="/wedding.ics" download="wedding.ics">
             <Icon name="down" /> All events · Apple / Outlook (.ics)

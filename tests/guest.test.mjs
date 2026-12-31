@@ -5,7 +5,7 @@ import { coupleName, wedding } from "../src/data/wedding.ts";
 import { composeReply, timeRemaining, whatsappUrl } from "../src/lib/guest.ts";
 
 test("countdown crosses midnight, handles a late visit and never goes negative", () => {
-  const target = Date.parse(wedding.ceremony.startsAt);
+  const target = Date.parse(wedding.arrival.startsAt);
   assert.deepEqual(timeRemaining(target, target - 90061000), { days: 1, hours: 1, minutes: 1, seconds: 1 });
   for (const delta of [0, 500, 90061000]) {
     assert.deepEqual(timeRemaining(target, target + delta), { days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -13,11 +13,10 @@ test("countdown crosses midnight, handles a late visit and never goes negative",
 });
 
 test("calendar link encodes the venue and India start time in UTC", () => {
-  const params = new URL(googleCalendarUrl(coupleName, wedding.ceremony)).searchParams;
-  const utc = new Date(wedding.ceremony.startsAt).toISOString().replace(/[-:]/g, "").slice(0,15) + "Z";
-  assert.equal(params.get("dates").split("/")[0], utc);
+  const params = new URL(googleCalendarUrl(coupleName, wedding.arrival)).searchParams;
+  assert.equal(params.get("dates"), "20270125T123000Z/20270125T133000Z");
   assert.ok(params.get("text").includes(coupleName));
-  assert.ok(params.get("location").includes(wedding.ceremony.venue.name));
+  assert.ok(params.get("location").includes(wedding.arrival.venue.name));
 });
 
 test("WhatsApp drafts preserve optional notes, names and special characters", () => {
