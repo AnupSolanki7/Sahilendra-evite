@@ -31,10 +31,12 @@ function Address({ venue }: { venue: Venue }) {
       <h3>{venue.name}</h3>
       <p>{venue.address}</p>
       {venue.embedUrl && (
-        <iframe className="map" title={`Map of ${venue.name}, ${venue.city}`}
-          src={venue.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+        <div className="map-frame">
+          <iframe className="map" title={`Map of ${venue.name}, ${venue.city}`}
+            src={venue.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+        </div>
       )}
-      <a className="text-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
+      <a className="gold-button map-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
         <Icon name="pin" /> Open in Google Maps
       </a>
     </>
