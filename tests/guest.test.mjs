@@ -17,6 +17,7 @@ test("calendar link encodes the venue and India start time in UTC", () => {
   assert.equal(params.get("dates"), "20270125T123000Z/20270125T133000Z");
   assert.ok(params.get("text").includes(coupleName));
   assert.ok(params.get("location").includes(wedding.arrival.venue.name));
+  assert.ok(params.get("details").includes(wedding.arrival.venue.mapUrl));
 });
 
 test("WhatsApp drafts preserve optional notes, names and special characters", () => {

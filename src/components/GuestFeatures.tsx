@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { coupleName, wedding } from "@/data/wedding";
 import { composeReply, timeRemaining, whatsappUrl } from "@/lib/guest";
-import { Heading, Icon } from "./Ornaments";
+import { Heading, HeartRule, Icon } from "./Ornaments";
 
 export function Gallery() {
   const [active, setActive] = useState(0);
@@ -94,6 +94,42 @@ export function Countdown() {
         </>
       )}
     </section>
+  );
+}
+
+export function DressCodeGuide() {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <button type="button" className="gold-button dress-button" aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}>
+        <Icon name="palette" /> View Colour Guide
+      </button>
+      <dialog className="dress-guide" ref={dialog} aria-labelledby="dress-title"
+        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        <button type="button" className="close" aria-label="Close dress code"
+          onClick={() => dialog.current?.close()}><Icon name="close" /></button>
+        <div className="dress-content">
+          <h3 id="dress-title" className="script">Dress Code</h3>
+          <HeartRule />
+          {wedding.preWedding.map(event => (
+            <div className="dress-palette" key={event.id}>
+              <h4 className="day">{event.name}</h4>
+              <p>{event.theme}</p>
+              <ul aria-label={`${event.name} colours`}>
+                {event.colours.map(({ name, hex }) => (
+                  <li key={hex}>
+                    <span className="swatch" aria-hidden="true" style={{ backgroundColor: hex }} />
+                    <span className="shade-name">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </dialog>
+    </>
   );
 }
 

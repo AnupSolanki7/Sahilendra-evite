@@ -29,11 +29,12 @@ test("each side has its own Haldi and Mehendi reminders without invented times o
     const entry = entries.find(item => item.includes(name));
     assert.ok(entry.includes(`DTSTART;VALUE=DATE:${date}`));
     assert.ok(entry.includes("TRANSP:TRANSPARENT"));
-    assert.doesNotMatch(entry, /LOCATION:|DTEND:|DTSTART:/);
+    assert.doesNotMatch(entry, /LOCATION:|DTEND:|DTSTART:|to be (confirmed|announced)/i);
   }
 });
 
 test("the wedding calendar preserves the venue, three precise instants and morning Vidai", () => {
+  assert.equal(wedding.arrival.venue.mapUrl, "https://share.google/AuZGVv18fJtNC07fu");
   for (const [name, start] of [
     ["Guest Welcome", "DTSTART:20270125T123000Z"],
     ["Varmala Ceremony", "DTSTART:20270125T133000Z"],

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { coupleName, eventDate, eventTime, formatDate, wedding, type Venue } from "@/data/wedding";
 import InvitationExperience from "@/components/InvitationExperience";
 import { Heading, HeartRule, Icon } from "@/components/Ornaments";
-import { Countdown, Gallery, RSVP } from "@/components/GuestFeatures";
+import { Countdown, DressCodeGuide, Gallery, RSVP } from "@/components/GuestFeatures";
 import DateReveal from "@/components/DateReveal";
 
 function Introduction() {
@@ -30,10 +30,9 @@ function Address({ venue }: { venue: Venue }) {
     <>
       <h3>{venue.name}</h3>
       <p>{venue.address}</p>
-      <p>The map shows the area. The exact pin is yet to be confirmed.</p>
       {venue.embedUrl && (
-        <iframe className="map" title={`Map of the ${venue.city} area`}
-          src={venue.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe className="map" title={`Map of ${venue.name}, ${venue.city}`}
+          src={venue.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
       )}
       <a className="text-link" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">
         <Icon name="pin" /> Open in Google Maps
@@ -86,6 +85,7 @@ function Schedule() {
             </div>
           ))}
         </dl>
+        <DressCodeGuide />
       </section>
       <section>
         <Heading icon="party">Pre-Wedding Events</Heading>
@@ -106,7 +106,6 @@ function Schedule() {
             <p>{event.description}</p>
           </div>
         ))}
-        <p>{wedding.preWeddingNote}</p>
       </section>
     </>
   );

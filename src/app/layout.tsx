@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`
             html, body { overflow: auto !important; }
-            .cover, .sound, .foil, .countdown, .replay, .rsvp form, .rsvp small, .gallery button, .date-section button { display: none !important; }
+            .cover, .sound, .foil, .countdown, .replay, .rsvp form, .rsvp small, .gallery button, .date-section button, .dress-button { display: none !important; }
             .invitation { visibility: visible !important; }
           `}</style>
         </noscript>

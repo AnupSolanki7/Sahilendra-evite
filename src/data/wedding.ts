@@ -18,14 +18,12 @@ export type Celebration = {
   venue?: Venue;
 };
 
-const area = "Mira Road (East), Thane, Maharashtra 401107, India";
 const venue: Venue = {
   name: "Lakshmi Garden",
   city: "Mira Road (East)",
   address: "Near Rasaj Building, Seven Square School and MBMC Garden, Mira Road (East), Thane, Maharashtra – 401107, India.",
-  // Show the locality and offer a venue search until the family confirms the pin.
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Lakshmi Garden, Seven Square School, " + area),
-  embedUrl: "https://www.google.com/maps?q=" + encodeURIComponent(area) + "&output=embed",
+  mapUrl: "https://share.google/AuZGVv18fJtNC07fu",
+  embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.7296434361974!2d72.8649926!3d19.2941198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b1912c95832b%3A0xcf1f290f005b0d93!2sMaa%20Laxmi%20Garden!5e0!3m2!1sen!2sin!4v1798692928037!5m2!1sen!2sin",
 };
 
 const varmalaTime = "2027-01-25T19:00:00+05:30";
@@ -108,6 +106,12 @@ export const wedding = {
       description: "A little turmeric, a lot of laughter and a beautiful celebration in pastels.",
       theme: "A Celebration in Pastels",
       dressCode: "Pastel yellow, pastel orange, pastel pink and white.",
+      colours: [
+        { name: "Pastel yellow", hex: "#F9E28C" },
+        { name: "Pastel orange", hex: "#F8BD91" },
+        { name: "Pastel pink", hex: "#F3B9CF" },
+        { name: "White", hex: "#FFFDF5" },
+      ],
       dates: [
         { side: "Bride", date: "2027-01-23" },
         { side: "Groom", date: "2027-01-24" },
@@ -119,13 +123,19 @@ export const wedding = {
       description: "Let the colours of the peacock and the artistry of henna bring our celebrations to life.",
       theme: "Shades of the Peacock",
       dressCode: "Suggested shades include royal blue, emerald green, teal, turquoise and purple.",
+      colours: [
+        { name: "Royal blue", hex: "#2449A4" },
+        { name: "Emerald green", hex: "#087B50" },
+        { name: "Teal", hex: "#007F83" },
+        { name: "Turquoise", hex: "#42C9C7" },
+        { name: "Purple", hex: "#75449B" },
+      ],
       dates: [
         { side: "Bride", date: "2027-01-24" },
         { side: "Groom", date: "2027-01-24" },
       ],
     },
   ],
-  preWeddingNote: "Pre-wedding times and venues are yet to be confirmed.",
 };
 
 const { groom, bride } = wedding.couple;
@@ -149,7 +159,7 @@ export const calendarEvents: Celebration[] = [
     id: event.id + "-" + side.toLowerCase(),
     name: `${event.name} · ${side}’s Side`,
     startsAt: date,
-    description: `${event.description}\n${event.theme} — ${event.dressCode}\n${wedding.preWeddingNote}`,
+    description: `${event.description}\n${event.theme} — ${event.dressCode}`,
   }))),
   ...wedding.events,
 ];

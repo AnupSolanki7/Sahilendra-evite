@@ -11,7 +11,7 @@ Shailendra and Shweta’s guest welcome starts at 6 PM IST on 25 January 2027. T
 Edit [src/data/wedding.ts](src/data/wedding.ts) and rebuild before sharing.
 
 - The couple’s first names supply the opening, monogram, signature, calendar and WhatsApp reply. Only publish approved family details. Keep home addresses private.
-- Use local ISO timestamps with the UTC offset for timed events. Dates without a time generate free, date-only calendar reminders. The pre-wedding events include separate dates for each family. The venue map shows the locality until the couple confirms an exact pin.
+- Use local ISO timestamps with the UTC offset for timed events. Dates without a time generate free, date-only calendar reminders. The pre-wedding events include separate dates for each family and named colour swatches for the dress guide. The venue link is shared by the invitation and calendar exports.
 - Replace the placeholder gallery with approved photos when available.
 - Set `whatsapp` to the host’s full international phone number with country code. Leaving it empty opens WhatsApp’s chat picker. Guests review and send their own reply. After entering their name and attendance, guests can follow the direct link, copy their reply or use their device’s share menu when available. This static site does not store replies or send messages automatically.
 

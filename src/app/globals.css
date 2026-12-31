@@ -308,6 +308,87 @@ dialog::backdrop { background: #240106bb; }
 .close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; display: grid; place-items: center; }
 dialog :focus-visible { outline-color: #855e2a; }
 
+.dress-button { margin-top: 1.6rem; padding-inline: 1.4rem; }
+.dress-guide {
+  width: min(32rem, 100% - 1.5rem);
+  margin: auto;
+  max-height: none;
+  color: var(--cream);
+  border: 1px solid var(--champagne);
+  border-radius: 22px;
+  background:
+    linear-gradient(#48030ea8, #3c030de0),
+    url("/art/velvet.webp") center / cover var(--wine);
+  box-shadow: 0 18px 70px #170003aa;
+}
+.dress-guide::backdrop { background: #1e0108bc; backdrop-filter: blur(5px); }
+.dress-guide::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--faint);
+  border-radius: 16px;
+  pointer-events: none;
+}
+.dress-guide .close {
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  color: var(--champagne);
+  background: var(--wine);
+  border-radius: 50%;
+  outline-color: var(--cream);
+}
+.dress-content {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem clamp(1rem, 4vw, 1.5rem) 2.25rem;
+}
+.dress-content h3 { color: var(--champagne); font-size: clamp(2.5rem, 11vw, 3.5rem); }
+.dress-palette { margin-top: 1.5rem; }
+.dress-palette + .dress-palette { margin-top: 2rem; }
+.dress-palette .day { margin: 0 6% .3rem; font-size: .875rem; letter-spacing: .2em; }
+.dress-palette p { font-size: clamp(1.25rem, 5.5vw, 1.625rem); font-style: italic; }
+.dress-palette ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 1rem;
+  list-style: none;
+  margin: 1.125rem 0 0;
+  padding: 0;
+}
+.dress-palette li {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: clamp(.9375rem, 4.1vw, 1.125rem);
+  line-height: 1.15;
+}
+.shade-name { display: block; width: min-content; margin-inline: auto; }
+.swatch {
+  display: block;
+  width: min(74%, 3.75rem);
+  aspect-ratio: 1;
+  margin: 0 auto .65rem;
+  border-radius: 50%;
+  outline: 1px solid var(--champagne);
+  outline-offset: 2px;
+  box-shadow: inset 0 -4px 7px #31071422, 0 5px 10px #27000880;
+}
+@media (max-width: 385px) {
+  .dress-palette ul:has(li:nth-child(5)) li { flex: 0 0 31%; }
+  .swatch { width: 2.75rem; }
+}
+@media (max-height: 630px) {
+  .dress-content { padding-block: 1.25rem 1.5rem; }
+  .dress-content .heart-rule { margin-block: .4rem; }
+  .dress-palette, .dress-palette + .dress-palette { margin-top: 1rem; }
+  .dress-palette ul { margin-top: .8rem; row-gap: .65rem; }
+  .swatch { margin-bottom: .5rem; }
+}
+
 .details .gallery {
   display: flex;
   padding: 0;
@@ -394,7 +475,6 @@ dt, .pre-wedding time { color: var(--champagne); font-weight: 600; }
 .event-sides > div { padding-inline: .25em; }
 .event-sides h4 { margin: 0 0 .25em; font-size: clamp(1.125rem, 5.4vw, 1.625rem); font-weight: 600; }
 .event-sides time { display: block; font-size: clamp(1rem, 4.4vw, 1.375rem); }
-.pre-wedding + p { margin-top: 1em; font-style: italic; }
 .rsvp form { margin: 24px auto 12px; text-align: left; }
 .rsvp label { display: block; margin-bottom: 17px; font-size: .96em; }
 .rsvp label span { color: #f1d8c2; }
