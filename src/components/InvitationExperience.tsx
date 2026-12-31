@@ -65,14 +65,14 @@ function Envelope() {
       <span className="lower-flap">
         <span className="half left" />
         <span className="half right" />
+        <span className="cover-greeting">
+          <span id="cover-message">You are invited to our wedding</span>
+          <span className="script"><ScriptText text={coupleName} /></span>
+          <HeartRule />
+        </span>
       </span>
       <span className="hinge">
         <span className="flap" />
-        <span className="cover-greeting">
-          <span className="script"><ScriptText text={coupleName} /></span>
-          <span id="cover-message">You are cordially invited <span>to our wedding</span></span>
-          <HeartRule />
-        </span>
         {["left", "right"].map(side => (
           <span className={`half ${side}`} key={side}>
             <span className="edging" />

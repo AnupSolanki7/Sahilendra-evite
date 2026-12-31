@@ -36,9 +36,9 @@ test("guest details are required before creating a WhatsApp link or enabling cop
   assert.equal(composeReply(coupleName, "Guest", "No", ""), `Wedding RSVP for ${coupleName}\nGuest\nNo`);
 });
 
-test("both contact picker and addressed links preserve multiline draft text", () => {
+test("the contact picker and the couple’s RSVP link preserve multiline draft text", () => {
   const text = composeReply(coupleName, "Test Guest", "Yes", "Two seats & 1 child\nThank you! 🪷");
-  for (const [phone, prefix] of [["", "https://wa.me/"], ["+91 000 000 0000", "https://wa.me/910000000000"]]) {
+  for (const [phone, prefix] of [["", "https://wa.me/"], [wedding.whatsapp, "https://wa.me/917039788051"]]) {
     assert.equal(whatsappUrl(phone, text), prefix + "?text=" + encodeURIComponent(text));
   }
 });

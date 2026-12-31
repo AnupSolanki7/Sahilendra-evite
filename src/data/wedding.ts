@@ -85,7 +85,7 @@ export const wedding = {
   },
   timeZone: "Asia/Kolkata",
   // International number, digits only. An empty value opens the recipient picker.
-  whatsapp: "",
+  whatsapp: "917039788051",
   soundtrack: "/audio/rabba-intro.mp3",
   invocation: "Shri Ganeshaya Namah",
   welcome: "With the divine blessings of Maa Vindhyavasini, Baba Vishwanath Ji and Maa Annapurna Ji, and the love of our families, we invite you to celebrate our wedding. From the first splash of Haldi to the sacred seven steps, we would love to share every moment with you.",

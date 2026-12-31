@@ -23,7 +23,8 @@ main:not([data-stage="open"]) .sound {
 .ribbon-filter { position: absolute; }
 
 .envelope {
-  --bow: min(100cqw, 69cqh);
+  /* Leave the bottom fifth clear for both lines of lettering. */
+  --bow: min(100cqw, 51cqh);
   --rise: 35cqh;
   --slope: atan2(var(--rise), 50cqw);
   --seam: hypot(var(--rise), 50cqw);
@@ -136,39 +137,37 @@ main:not([data-stage="open"]) .sound {
   background-blend-mode: normal, normal, screen, luminosity, normal;
 }
 
-/* The lettering travels with the upper flap, above its floral edging. */
+/* Keep the greeting on the lower flap as the envelope unfolds. */
 .cover-greeting {
   position: absolute;
-  inset: max(6cqh, env(safe-area-inset-top) + 8px) 0 auto;
+  inset: auto 0 max(4cqh, env(safe-area-inset-bottom) + 3px);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: min(1cqh, 12px);
   color: var(--cream);
-  font-size: clamp(16px, min(4.9cqw, 3.4cqh), 32px);
+  font-size: clamp(16px, min(4.9cqw, 2.9cqh), 32px);
   line-height: 1.18;
   text-shadow: 0 2px 6px #270007;
 }
 .cover-greeting .script {
   color: #ffe1aa;
-  font-size: min(8.45cqw, 8.3cqh, 98px);
+  font-size: min(9.85cqw, 7.5cqh, 98px);
   white-space: nowrap;
 }
 #cover-message { letter-spacing: .025em; }
-#cover-message span { display: block; }
 .cover-greeting .heart-rule { margin: .3em auto 0; }
 .cover-greeting .heart-rule::before, .cover-greeting .heart-rule::after {
   width: min(9cqw, 7cqh, 70px);
 }
 
-@media (max-aspect-ratio: 3/5) and (min-height: 620px) {
-  .cover-greeting { top: max(8cqh, env(safe-area-inset-top) + 9px); }
-  .cover-greeting .script { font-size: min(9.85cqw, 98px); }
+@media (max-aspect-ratio: 3/5) and (min-height: 700px) {
+  .cover-greeting { bottom: max(7cqh, env(safe-area-inset-bottom) + 12px); }
 }
 
-@media (min-aspect-ratio: 4/3) {
-  .cover-greeting .script { font-size: min(9.75cqh, 98px); }
-  #cover-message span { display: inline; }
+@media (max-height: 650px) {
+  .cover-greeting .script { font-size: min(9.1cqw, 7.5cqh); }
+  .cover-greeting .heart-rule { display: none; }
 }
 
 .half {
@@ -283,9 +282,9 @@ main:not([data-stage="open"]) .sound {
 
 .open-hint {
   position: absolute;
-  top: calc(50% + var(--bow) * .384);
+  top: 18%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   color: #fff4da;
   font-size: clamp(19px, calc(var(--bow) * .056), 30px);
   text-shadow: 0 1px 3px #210004;
@@ -399,8 +398,4 @@ main:not([data-stage="open"]) .sound {
   54% { opacity: .8; transform: translate(0, -62cqh) scale(.9); }
   80% { transform: translate(calc(-1 * var(--sway)), -88cqh) scale(.75); }
   100% { opacity: 0; transform: translate(0, -112cqh) scale(.4); }
-}
-
-@media (max-height: 450px) and (orientation: landscape) {
-  .open-hint { top: 80%; font-size: 18px; }
 }
