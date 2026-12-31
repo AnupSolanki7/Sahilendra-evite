@@ -2,7 +2,7 @@
 
 A mobile-first invitation built with Next.js App Router, React and TypeScript. Tap the pearl monogram to untie the satin bow. The loops roll in as the ends pull free. Four velvet flaps fold outward from the centre and pearls rise to reveal the invitation. A second tap or Escape skips the opening. The site respects reduced motion, provides keyboard controls and keeps the wedding details readable when JavaScript is disabled.
 
-Guests can play an original instrumental, scratch or tap the gold heart, save the guest welcome in Google Calendar or download the full itinerary, swipe through photos, check the countdown, find directions and prepare a WhatsApp RSVP. The replay control returns to the envelope.
+The first tap on the envelope starts a 40-second music loop. Guests can pause or resume it with the sound button. They can also scratch or tap the gold heart, save the guest welcome in Google Calendar or download the full itinerary, swipe through photos, check the countdown, find directions and prepare a WhatsApp RSVP. The replay control returns to the envelope.
 
 ## Client details
 
@@ -12,7 +12,8 @@ Edit [src/data/wedding.ts](src/data/wedding.ts) and rebuild before sharing.
 
 - The couple’s first names supply the opening, monogram, signature, calendar and WhatsApp reply. Only publish approved family details. Keep home addresses private.
 - Use local ISO timestamps with the UTC offset for timed events. Dates without a time generate free, date-only calendar reminders. The pre-wedding events include separate dates for each family and named colour swatches for the dress guide. The venue link is shared by the invitation and calendar exports.
-- Replace the placeholder gallery with approved photos when available.
+- The gallery uses six WebP photographs in `public/photos`. Set each photo’s `position` to keep the couple in frame on small screens.
+- The soundtrack in `public/audio` contains only the first 40 seconds of the supplied recording, with a short fade at the end.
 - Set `whatsapp` to the host’s full international phone number with country code. Leaving it empty opens WhatsApp’s chat picker. Guests review and send their own reply. After entering their name and attendance, guests can follow the direct link, copy their reply or use their device’s share menu when available. This static site does not store replies or send messages automatically.
 
 ## Development

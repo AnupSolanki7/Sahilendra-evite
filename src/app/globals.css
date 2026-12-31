@@ -396,7 +396,8 @@ dialog :focus-visible { outline-color: #855e2a; }
   overflow: hidden;
   background: #46040b;
   border-radius: 22px;
-  aspect-ratio: 1.42;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
   box-shadow: 0 0 0 1px var(--faint);
 }
 .photos { display: flex; flex: 0 0 100%; min-width: 0; touch-action: pan-y; transition: transform .5s ease; }

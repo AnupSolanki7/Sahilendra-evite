@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { coupleName, initials, wedding } from "@/data/wedding";
 import { Icon } from "./Ornaments";
 import ScriptText from "./ScriptText";
 
 type Stage = "closed" | "opening" | "open";
 
-function Soundtrack() {
-  const player = useRef<HTMLAudioElement>(null);
+function playMusic(audio: HTMLAudioElement) {
+  audio.volume = 0.5;
+  return audio.play();
+}
+
+function Soundtrack({ player }: { player: RefObject<HTMLAudioElement | null> }) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
 
@@ -17,10 +21,9 @@ function Soundtrack() {
     if (!audio) return;
     setError(false);
     if (!audio.paused) audio.pause();
-    else {
-      audio.volume = 0.5;
-      audio.play().catch(() => setError(true));
-    }
+    else playMusic(audio).catch(error => {
+      if (error.name !== "AbortError") setError(true);
+    });
   }
 
   return (
@@ -107,6 +110,7 @@ function Pearls() {
 export default function InvitationExperience({ children }: { children: ReactNode }) {
   const [stage, setStage] = useState<Stage>("closed");
   const [playback, setPlayback] = useState(0);
+  const player = useRef<HTMLAudioElement>(null);
   const cover = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLElement>(null);
 
@@ -124,6 +128,11 @@ export default function InvitationExperience({ children }: { children: ReactNode
   }, [stage, playback]);
 
   function open() {
+    // Start within the first tap for mobile browsers. Respect a pause on the cover.
+    const audio = player.current;
+    if (stage === "closed" && playback === 0 && audio?.paused && !audio.played.length) {
+      playMusic(audio).catch(() => { /* The sound button lets guests retry. */ });
+    }
     const skip = stage === "opening" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setStage(skip ? "open" : "opening");
   }
@@ -138,7 +147,7 @@ export default function InvitationExperience({ children }: { children: ReactNode
 
   return (
     <main data-stage={stage}>
-      {wedding.soundtrack && <Soundtrack />}
+      {wedding.soundtrack && <Soundtrack player={player} />}
       {stage !== "open" && (
         <button
           ref={cover}
