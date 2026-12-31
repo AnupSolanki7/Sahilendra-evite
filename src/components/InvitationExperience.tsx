@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { coupleName, initials, wedding } from "@/data/wedding";
-import { HeartRule, Icon } from "./Ornaments";
+import { Icon } from "./Ornaments";
 import ScriptText from "./ScriptText";
 
 type Stage = "closed" | "opening" | "open";
@@ -66,9 +66,18 @@ function Envelope() {
         <span className="half left" />
         <span className="half right" />
         <span className="cover-greeting">
-          <span id="cover-message">You are invited to our wedding</span>
-          <span className="script"><ScriptText text={coupleName} /></span>
-          <HeartRule />
+          <span id="cover-message">
+            <span className="family-blessing">With the blessings of our families</span>{" "}
+            <span className="formal-invite">You are cordially invited</span>{" "}
+            <span>to celebrate the wedding of</span>
+          </span>
+          <span className="script" id="cover-names"><ScriptText text={coupleName} /></span>
+          <span className="open-hint">
+            <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 16V5a1.7 1.7 0 0 1 3.4 0v7-3a1.7 1.7 0 0 1 3.4 0v4-2a1.7 1.7 0 0 1 3.4 0v3-1a1.7 1.7 0 0 1 3.4 0v4a7 7 0 0 1-7 7h-2.5a7 7 0 0 1-5.4-2.5L2 16a1.9 1.9 0 0 1 2.8-2.6L8 16Z" />
+            </svg>
+            Tap to open your invitation
+          </span>
         </span>
       </span>
       <span className="hinge">
@@ -82,6 +91,15 @@ function Envelope() {
             </span>
           </span>
         ))}
+        <span className="cover-invocation" id="cover-invocation">
+          <span>|| Shree Ganeshaya Namah ||</span>
+          <svg viewBox="0 0 88 52" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+            <path d="M44 40Q27 23 44 2Q61 23 44 40ZM44 40Q19 35 14 10Q28 12 36 24M44 40Q69 35 74 10Q60 12 52 24" />
+            <path d="M44 40Q17 44 3 23Q14 22 23 28M44 40Q71 44 85 23Q74 22 65 28M20 44Q44 51 68 44" />
+            <circle cx="44" cy="48" r="2" fill="currentColor" />
+          </svg>
+          <span>Shubh Vivah</span>
+        </span>
         <span className="brooch">
           <svg viewBox="0 0 100 100">
             <text x="35" y="56">{initials[0]}</text>
@@ -90,7 +108,6 @@ function Envelope() {
           <span className="pendant" />
         </span>
       </span>
-      <span className="open-hint">Tap to Open</span>
     </span>
   );
 }
@@ -159,7 +176,7 @@ export default function InvitationExperience({ children }: { children: ReactNode
           className="cover"
           type="button"
           aria-label={stage === "closed" ? `Open wedding invitation for ${coupleName}` : "Skip opening animation"}
-          aria-describedby={stage === "closed" ? "cover-message" : undefined}
+          aria-describedby={stage === "closed" ? "cover-invocation cover-message cover-names" : undefined}
           onClick={open}
           onKeyDown={e => { if (e.key === "Escape" && stage === "opening") setStage("open"); }}
           onAnimationEnd={e => {

@@ -23,12 +23,13 @@ main:not([data-stage="open"]) .sound {
 .ribbon-filter { position: absolute; }
 
 .envelope {
-  /* Leave the bottom fifth clear for both lines of lettering. */
-  --bow: min(100cqw, 51cqh);
-  --rise: 35cqh;
+  /* The folds meet at the seal, leaving the lower flap for the invitation. */
+  --tip: 37.5cqh;
+  --bow: min(100cqw, 47cqh);
+  --rise: calc(var(--tip) * .55);
   --slope: atan2(var(--rise), 50cqw);
   --seam: hypot(var(--rise), 50cqw);
-  --diagonal: calc(hypot(50cqw, 50cqh) + 4px);
+  --diagonal: calc(hypot(50cqw, 100cqh - var(--tip)) + 4px);
   --trim: clamp(10px, 1.9cqh, 22px);
   /* Retain the original embossed pattern as luminance under the velvet. */
   --velvet:
@@ -62,7 +63,7 @@ main:not([data-stage="open"]) .sound {
 .wing {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  clip-path: polygon(0 var(--tip), 100% 0, 100% 100%);
   background:
     linear-gradient(130deg, #210005bf, #62031838 70%, #32040c5c),
     var(--velvet);
@@ -72,18 +73,17 @@ main:not([data-stage="open"]) .sound {
   content: "";
   position: absolute;
   left: 0;
-  top: 50%;
+  top: var(--tip);
   width: var(--diagonal);
-  --edge-angle: calc(-1 * atan2(50cqh, 50cqw));
   height: 4px;
   transform-origin: left top;
-  transform: rotate(var(--edge-angle));
+  transform: rotate(atan2(calc(-1 * var(--tip)), 50cqw));
   background: linear-gradient(#fbe2ac, #b28449 42%, #42101a 58%, #8d6234);
 }
-.wing::after { transform: scaleY(-1) rotate(var(--edge-angle)); }
+.wing::after { transform: rotate(atan2(100cqh - var(--tip), 50cqw)) scaleY(-1); }
 
 .lower-flap {
-  inset: 50% 0 0;
+  inset: var(--tip) 0 0;
   transform-origin: bottom;
   filter: drop-shadow(0 -7px 9px #20000566);
 }
@@ -115,7 +115,7 @@ main:not([data-stage="open"]) .sound {
 
 .hinge {
   inset: 0 0 auto;
-  height: 50cqh;
+  height: var(--tip);
   transform-origin: top;
 }
 
@@ -129,7 +129,7 @@ main:not([data-stage="open"]) .sound {
   content: "";
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0,100% 0,100% 30%,50% 100%,0 30%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--rise)), 50% 100%, 0 calc(100% - var(--rise)));
   background:
     radial-gradient(ellipse at 50% 80%, #ce20303d, transparent 65%),
     linear-gradient(150deg, #9306183b, #44000a55),
@@ -137,37 +137,65 @@ main:not([data-stage="open"]) .sound {
   background-blend-mode: normal, normal, screen, luminosity, normal;
 }
 
-/* Keep the greeting on the lower flap as the envelope unfolds. */
-.cover-greeting {
+/* Lettering stays attached to its own flap throughout the opening. */
+.cover-invocation, .cover-greeting {
   position: absolute;
-  inset: auto 0 max(4cqh, env(safe-area-inset-bottom) + 3px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: min(1cqh, 12px);
-  color: var(--cream);
-  font-size: clamp(16px, min(4.9cqw, 2.9cqh), 32px);
-  line-height: 1.18;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--champagne);
   text-shadow: 0 2px 6px #270007;
 }
+.cover-invocation, #cover-message, .open-hint {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .21em;
+  text-indent: .21em;
+}
+.cover-invocation {
+  inset: max(9.5cqh, env(safe-area-inset-top) + 10px) 0 auto;
+  font-size: clamp(11px, min(3.35cqw, 2.05cqh), 22px);
+}
+.cover-invocation svg {
+  width: min(15cqw, 8cqh, 88px);
+  margin: 2.5cqh 0 .8cqh;
+  color: #ffdc91;
+}
+.cover-invocation span:last-child {
+  font-size: .9em;
+  letter-spacing: .3em;
+  text-indent: .3em;
+}
+.cover-greeting {
+  /* The longest ribbon tip reaches 54% of the bow width below the seal. */
+  inset: calc(var(--bow) * .54) 0 max(4cqh, env(safe-area-inset-bottom) + 6px);
+  justify-content: center;
+}
+#cover-message {
+  font-size: clamp(10px, min(3.1cqw, 1.95cqh), 22px);
+  color: #ffe6cc;
+}
+#cover-message span { display: block; }
+.family-blessing {
+  font: italic 500 clamp(15px, min(4.9cqw, 3.15cqh), 34px)/1.2 var(--serif);
+  text-transform: none;
+  letter-spacing: normal;
+  text-indent: 0;
+  color: var(--cream);
+}
+.formal-invite {
+  margin: 1.8cqh 0 1cqh;
+  color: #ffda8f;
+  font-size: 1.18em;
+  letter-spacing: .23em;
+}
 .cover-greeting .script {
-  color: #ffe1aa;
-  font-size: min(9.85cqw, 7.5cqh, 98px);
-  white-space: nowrap;
-}
-#cover-message { letter-spacing: .025em; }
-.cover-greeting .heart-rule { margin: .3em auto 0; }
-.cover-greeting .heart-rule::before, .cover-greeting .heart-rule::after {
-  width: min(9cqw, 7cqh, 70px);
-}
-
-@media (max-aspect-ratio: 3/5) and (min-height: 700px) {
-  .cover-greeting { bottom: max(7cqh, env(safe-area-inset-bottom) + 12px); }
-}
-
-@media (max-height: 650px) {
-  .cover-greeting .script { font-size: min(9.1cqw, 7.5cqh); }
-  .cover-greeting .heart-rule { display: none; }
+  margin-top: 1.4cqh;
+  font-size: min(11.2cqw, 7.4cqh, 106px);
+  line-height: 1.26;
+  color: #ffda8f;
 }
 
 .half {
@@ -195,7 +223,7 @@ main:not([data-stage="open"]) .sound {
   content: "";
   position: absolute;
   inset: auto 0 35%;
-  height: min(calc(var(--seam) / 3), 22cqh);
+  height: min(calc(var(--seam) / 3.4), 20cqh);
   background: url("/art/blossoms.webp") center 72% / auto 100% repeat-x;
   transform: translateY(27%);
   filter: drop-shadow(1px 3px 2px #24010870);
@@ -281,26 +309,29 @@ main:not([data-stage="open"]) .sound {
 }
 
 .open-hint {
-  position: absolute;
-  top: 18%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #fff4da;
-  font-size: clamp(19px, calc(var(--bow) * .056), 30px);
-  text-shadow: 0 1px 3px #210004;
-  letter-spacing: .01em;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  margin-top: 2.9cqh;
+  color: #ffe8c9;
+  font-size: clamp(10px, min(2.95cqw, 1.82cqh), 20px);
 }
-.open-hint::after {
-  content: "";
-  display: block;
-  width: 105%;
-  height: 9px;
-  margin: 6px auto 0;
-  background:
-    linear-gradient(90deg, transparent, #f2d197 40%, transparent 40% 60%, #f2d197 60%, transparent) center / 100% 1px no-repeat,
-    radial-gradient(closest-side, white 30%, #f4d69e 55%, transparent 100%) center / 9px 9px no-repeat;
+.open-hint svg {
+  width: 1.45em;
   animation: gleam 2.6s ease-in-out infinite alternate;
+}
+
+@media (max-height: 540px) {
+  .envelope { --tip: 34cqh; --bow: min(100cqw, 39cqh); }
+  .cover-invocation { top: max(7cqh, env(safe-area-inset-top)); }
+  .cover-invocation svg { margin-top: 1.5cqh; }
+  .formal-invite { margin: 1cqh 0 .7cqh; }
+  .open-hint { margin-top: 1.6cqh; }
+}
+
+@media (max-width: 360px) {
+  .cover-invocation { letter-spacing: .12em; text-indent: .12em; }
+  .cover-invocation span:last-child { letter-spacing: .21em; text-indent: .21em; }
 }
 
 .pearls {
