@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "@fontsource/cormorant-garamond/latin-600.css";
-import "@fontsource/pinyon-script/latin-400.css";
+import "@fontsource/great-vibes/latin-400.css";
 import { coupleName, formatDate, wedding } from "@/data/wedding";
 import "./globals.css";
 import "./stationery.css";

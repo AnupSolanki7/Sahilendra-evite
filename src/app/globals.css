@@ -3,7 +3,7 @@
   --champagne: #fbd69a;
   --cream: #fff5e3;
   --faint: #e4b77766;
-  --script: "Pinyon Script", cursive;
+  --script: "Great Vibes", cursive;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: Arial, Helvetica, sans-serif;
   color-scheme: dark;
@@ -373,8 +373,28 @@ dialog :focus-visible { outline-color: #855e2a; }
 .map { width: 100%; height: clamp(188px, 50vw, 280px); border: 0; border-radius: 16px; display: block; margin-top: 22px; }
 dl div + div, .pre-wedding + .pre-wedding { margin-top: 1.2em; }
 dt, .pre-wedding time { color: var(--champagne); font-weight: 600; }
-.pre-wedding time { display: block; margin-bottom: .7em; }
-.pre-wedding p + h3 { margin-top: 1em; }
+.pre-wedding .day { margin-bottom: 1.25em; }
+.event-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  margin-bottom: .8em;
+  background: linear-gradient(transparent, var(--champagne) 35% 65%, transparent) center / 1px 100% no-repeat;
+}
+.event-sides::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--champagne);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.event-sides > div { padding-inline: .25em; }
+.event-sides h4 { margin: 0 0 .25em; font-size: clamp(1.125rem, 5.4vw, 1.625rem); font-weight: 600; }
+.event-sides time { display: block; font-size: clamp(1rem, 4.4vw, 1.375rem); }
+.pre-wedding + p { margin-top: 1em; font-style: italic; }
 .rsvp form { margin: 24px auto 12px; text-align: left; }
 .rsvp label { display: block; margin-bottom: 17px; font-size: .96em; }
 .rsvp label span { color: #f1d8c2; }

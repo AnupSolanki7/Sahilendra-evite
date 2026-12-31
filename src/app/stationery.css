@@ -217,10 +217,10 @@ main:not([data-stage="open"]) .sound {
 }
 .brooch svg { width: 100%; height: 100%; }
 .brooch text {
-  font: 42px var(--script);
+  font: 33px var(--script);
   fill: #745126;
   stroke: #936e34;
-  stroke-width: .28;
+  stroke-width: .45;
   text-anchor: middle;
   filter: drop-shadow(0 1px 0 #fffee6);
 }

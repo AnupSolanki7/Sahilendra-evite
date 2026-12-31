@@ -92,9 +92,6 @@ export const wedding = {
   invocation: "Shri Ganeshaya Namah",
   welcome: "With the divine blessings of Maa Vindhyavasini, Baba Vishwanath Ji and Maa Annapurna Ji, and the love of our families, we invite you to celebrate our wedding. From the first splash of Haldi to the sacred seven steps, we would love to share every moment with you.",
   menu: "Join us for a delightful multi-cuisine wedding feast and sweet treats.",
-  travel: "To be confirmed.",
-  stay: "To be confirmed.",
-  gifts: "To be confirmed.",
   closing: "Two hearts, two families, one beautiful beginning. Thank you for being part of our special day.",
   families: "the Gupta families",
   photos: [

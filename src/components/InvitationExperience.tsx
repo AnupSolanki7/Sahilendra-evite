@@ -76,8 +76,8 @@ function Envelope() {
         ))}
         <span className="brooch">
           <svg viewBox="0 0 100 100">
-            <text x="37" y="56">{initials[0]}</text>
-            <text x="55" y="68">{initials[1]}</text>
+            <text x="35" y="56">{initials[0]}</text>
+            <text x="61" y="68">{initials[1]}</text>
           </svg>
           <span className="pendant" />
         </span>

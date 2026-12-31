@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { coupleName, eventDate, eventTime, wedding, type Venue } from "@/data/wedding";
+import { coupleName, eventDate, eventTime, formatDate, wedding, type Venue } from "@/data/wedding";
 import InvitationExperience from "@/components/InvitationExperience";
 import { Heading, HeartRule, Icon } from "@/components/Ornaments";
 import { Countdown, Gallery, RSVP } from "@/components/GuestFeatures";
@@ -91,13 +91,18 @@ function Schedule() {
         <Heading icon="party">Pre-Wedding Events</Heading>
         {wedding.preWedding.map(event => (
           <div className="pre-wedding" key={event.id}>
-            <p className="day">{event.name}</p>
-            {event.dates.map(({ side, date }) => (
-              <Fragment key={side}>
-                <h3>{side}’s Side</h3>
-                <time dateTime={date}>{eventDate(date)}</time>
-              </Fragment>
-            ))}
+            <h3 className="day">{event.name}</h3>
+            <div className="event-sides">
+              {event.dates.map(({ side, date }) => (
+                <div key={side}>
+                  <h4>{side}’s Side</h4>
+                  <time dateTime={date}>
+                    {formatDate(date, { weekday: "long" })}<br />
+                    {formatDate(date, { dateStyle: "long" })}
+                  </time>
+                </div>
+              ))}
+            </div>
             <p>{event.description}</p>
           </div>
         ))}
@@ -133,18 +138,6 @@ export default function Home() {
         <Gallery />
         <Countdown />
         <Schedule />
-        <section>
-          <Heading icon="car">Transportation</Heading>
-          <p>{wedding.travel}</p>
-        </section>
-        <section>
-          <Heading icon="hotel">Accommodation</Heading>
-          <p>{wedding.stay}</p>
-        </section>
-        <section>
-          <Heading icon="gift">Gifts</Heading>
-          <p>{wedding.gifts}</p>
-        </section>
         <RSVP />
       </div>
     </InvitationExperience>
