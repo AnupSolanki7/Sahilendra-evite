@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { coupleName, initials, wedding } from "@/data/wedding";
-import { Icon } from "./Ornaments";
+import { HeartRule, Icon } from "./Ornaments";
 import ScriptText from "./ScriptText";
 
 type Stage = "closed" | "opening" | "open";
@@ -68,6 +68,11 @@ function Envelope() {
       </span>
       <span className="hinge">
         <span className="flap" />
+        <span className="cover-greeting">
+          <span className="script"><ScriptText text={coupleName} /></span>
+          <span id="cover-message">You are cordially invited <span>to our wedding</span></span>
+          <HeartRule />
+        </span>
         {["left", "right"].map(side => (
           <span className={`half ${side}`} key={side}>
             <span className="edging" />
@@ -154,6 +159,7 @@ export default function InvitationExperience({ children }: { children: ReactNode
           className="cover"
           type="button"
           aria-label={stage === "closed" ? `Open wedding invitation for ${coupleName}` : "Skip opening animation"}
+          aria-describedby={stage === "closed" ? "cover-message" : undefined}
           onClick={open}
           onKeyDown={e => { if (e.key === "Escape" && stage === "opening") setStage("open"); }}
           onAnimationEnd={e => {

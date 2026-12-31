@@ -136,6 +136,41 @@ main:not([data-stage="open"]) .sound {
   background-blend-mode: normal, normal, screen, luminosity, normal;
 }
 
+/* The lettering travels with the upper flap, above its floral edging. */
+.cover-greeting {
+  position: absolute;
+  inset: max(6cqh, env(safe-area-inset-top) + 8px) 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(1cqh, 12px);
+  color: var(--cream);
+  font-size: clamp(16px, min(4.9cqw, 3.4cqh), 32px);
+  line-height: 1.18;
+  text-shadow: 0 2px 6px #270007;
+}
+.cover-greeting .script {
+  color: #ffe1aa;
+  font-size: min(8.45cqw, 8.3cqh, 98px);
+  white-space: nowrap;
+}
+#cover-message { letter-spacing: .025em; }
+#cover-message span { display: block; }
+.cover-greeting .heart-rule { margin: .3em auto 0; }
+.cover-greeting .heart-rule::before, .cover-greeting .heart-rule::after {
+  width: min(9cqw, 7cqh, 70px);
+}
+
+@media (max-aspect-ratio: 3/5) and (min-height: 620px) {
+  .cover-greeting { top: max(8cqh, env(safe-area-inset-top) + 9px); }
+  .cover-greeting .script { font-size: min(9.85cqw, 98px); }
+}
+
+@media (min-aspect-ratio: 4/3) {
+  .cover-greeting .script { font-size: min(9.75cqh, 98px); }
+  #cover-message span { display: inline; }
+}
+
 .half {
   position: absolute;
   width: 50%;
