@@ -79,7 +79,7 @@ export const wedding = {
       name: "Shweta",
       fullName: "Shweta Gupta",
       parents: "Daughter of Mr. Mukesh Gupta & Mrs. Reena Gupta",
-      hometown: "Kaliyabad, Azamgarh",
+      hometown: "Kalichabad, Azamgarh",
       blessing: "Salutations to Goddess Narayani, the embodiment of auspiciousness, fulfiller of all purposes, protector and divine Mother Gauri.",
     },
   },
