@@ -7,15 +7,34 @@ import { coupleName, formatDate, wedding } from "@/data/wedding";
 import "./globals.css";
 import "./stationery.css";
 
+const siteUrl = new URL("https://shailendra-shweta.vercel.app/");
+const { startsAt, venue } = wedding.arrival;
 const title = `${coupleName} · Wedding Invitation`;
-const date = formatDate(wedding.arrival.startsAt, { dateStyle: "long" });
-const description = `Join us for the wedding of ${coupleName} on ${date} in ${wedding.arrival.venue.city}.`;
+const date = formatDate(startsAt, { dateStyle: "long" });
+const description = `Join us on ${date} at ${venue.name}, ${venue.city}. Tap to open your invitation and RSVP.`;
+const preview = {
+  url: new URL("/share/shailendra-shweta.jpg", siteUrl),
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: `Wedding invitation for ${coupleName} on ${date}`,
+};
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title,
   description,
+  alternates: { canonical: siteUrl },
   robots: { index: false, follow: false },
-  openGraph: { title, description, type: "website", locale: "en_IN" },
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    type: "website",
+    locale: "en_IN",
+    images: [preview],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [preview] },
 };
 
 export const viewport: Viewport = {
