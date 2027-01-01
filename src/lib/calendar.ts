@@ -60,6 +60,7 @@ export function makeCalendar(name: string, events: Celebration[]) {
 
   for (const event of events) {
     const { id, startsAt, endsAt, venue, timeLabel } = event;
+    const place = venue ? location(venue) : event.locationLabel;
     const dateOnly = !startsAt.includes("T");
     const start = dateOnly ? startsAt.replaceAll("-", "") : timestamp(new Date(startsAt));
     const summary = [name, event.name, timeLabel].filter(Boolean).join(" · ");
@@ -70,7 +71,7 @@ export function makeCalendar(name: string, events: Celebration[]) {
       ...(dateOnly ? [`DTSTART;VALUE=DATE:${start}`, "TRANSP:TRANSPARENT"] : [`DTSTART:${start}`]),
       ...(endsAt ? ["DTEND:" + timestamp(new Date(endsAt))] : []),
       "SUMMARY:" + escapeText(summary),
-      ...(venue ? ["LOCATION:" + escapeText(location(venue))] : []),
+      ...(place ? ["LOCATION:" + escapeText(place)] : []),
       "DESCRIPTION:" + escapeText(details(event)),
       "END:VEVENT",
     );

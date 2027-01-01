@@ -14,6 +14,7 @@ export type Celebration = {
   startsAt: string;
   endsAt?: string;
   timeLabel?: string;
+  locationLabel?: string;
   onwards?: boolean;
   venue?: Venue;
 };
@@ -66,6 +67,10 @@ const events: Celebration[] = [
   },
 ];
 
+function homeCelebration(side: "Bride" | "Groom", date: string) {
+  return { side, startsAt: `${date}T18:00:00+05:30`, locationLabel: "At home" };
+}
+
 export const wedding = {
   couple: {
     groom: {
@@ -116,8 +121,8 @@ export const wedding = {
         { name: "White", hex: "#FFFDF5" },
       ],
       dates: [
-        { side: "Bride", date: "2027-01-23" },
-        { side: "Groom", date: "2027-01-24" },
+        homeCelebration("Bride", "2027-01-23"),
+        homeCelebration("Groom", "2027-01-24"),
       ],
     },
     {
@@ -134,8 +139,8 @@ export const wedding = {
         { name: "Purple", hex: "#75449B" },
       ],
       dates: [
-        { side: "Bride", date: "2027-01-24" },
-        { side: "Groom", date: "2027-01-24" },
+        homeCelebration("Bride", "2027-01-24"),
+        homeCelebration("Groom", "2027-01-24"),
       ],
     },
   ],
@@ -156,12 +161,13 @@ export const eventDate = (iso: string) => formatDate(iso, { dateStyle: "full" })
 export const eventTime = (iso: string) =>
   formatDate(iso, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
 
-// Include separate date reminders for each family without guessing times or venues.
+// Keep a separate reminder for each family, even when the times coincide.
 export const calendarEvents: Celebration[] = [
-  ...wedding.preWedding.flatMap(event => event.dates.map(({ side, date }) => ({
+  ...wedding.preWedding.flatMap(event => event.dates.map(({ side, startsAt, locationLabel }) => ({
     id: event.id + "-" + side.toLowerCase(),
     name: `${event.name} · ${side}’s Side`,
-    startsAt: date,
+    startsAt,
+    locationLabel,
     description: `${event.description}\n${event.theme} — ${event.dressCode}`,
   }))),
   ...wedding.events,

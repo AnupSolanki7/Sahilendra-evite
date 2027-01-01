@@ -95,13 +95,15 @@ function Schedule() {
           <div className="pre-wedding" key={event.id}>
             <h3 className="day">{event.name}</h3>
             <div className="event-sides">
-              {event.dates.map(({ side, date }) => (
+              {event.dates.map(({ side, startsAt, locationLabel }) => (
                 <div key={side}>
                   <h4>{side}’s Side</h4>
-                  <time dateTime={date}>
-                    {formatDate(date, { weekday: "long" })}<br />
-                    {formatDate(date, { dateStyle: "long" })}
+                  <time dateTime={startsAt}>
+                    {formatDate(startsAt, { weekday: "long" })}<br />
+                    {formatDate(startsAt, { dateStyle: "long" })}<br />
+                    {eventTime(startsAt)}
                   </time>
+                  <em>{locationLabel}</em>
                 </div>
               ))}
             </div>

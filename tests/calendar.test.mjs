@@ -17,7 +17,7 @@ test("the invite starts at guest arrival and continues past midnight in India", 
   ]);
 });
 
-test("each side has its own Haldi and Mehendi reminders without invented times or locations", () => {
+test("both families have separate Haldi and Mehendi reminders at home at 6 PM IST", () => {
   assert.equal(entries.length, 8);
   assert.equal(new Set(entries.map(entry => entry.match(/UID:(.+)/)[1])).size, entries.length);
   for (const [name, date] of [
@@ -27,9 +27,9 @@ test("each side has its own Haldi and Mehendi reminders without invented times o
     ["Mehendi · Groom’s Side", "20270124"],
   ]) {
     const entry = entries.find(item => item.includes(name));
-    assert.ok(entry.includes(`DTSTART;VALUE=DATE:${date}`));
-    assert.ok(entry.includes("TRANSP:TRANSPARENT"));
-    assert.doesNotMatch(entry, /LOCATION:|DTEND:|DTSTART:|to be (confirmed|announced)/i);
+    assert.ok(entry.includes(`DTSTART:${date}T123000Z`));
+    assert.ok(entry.includes("LOCATION:At home\r\n"));
+    assert.doesNotMatch(entry, /VALUE=DATE|TRANSP:TRANSPARENT|DTEND:|Lakshmi Garden|share\.google/i);
   }
 });
 
