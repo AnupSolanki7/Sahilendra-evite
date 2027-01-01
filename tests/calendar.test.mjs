@@ -28,6 +28,7 @@ test("both families have separate Haldi and Mehendi reminders at home at 6 PM IS
   ]) {
     const entry = entries.find(item => item.includes(name));
     assert.ok(entry.includes(`DTSTART:${date}T123000Z`));
+    assert.ok(entry.includes("DESCRIPTION:6:00 PM onwards"));
     assert.ok(entry.includes("LOCATION:At home\r\n"));
     assert.doesNotMatch(entry, /VALUE=DATE|TRANSP:TRANSPARENT|DTEND:|Lakshmi Garden|share\.google/i);
   }

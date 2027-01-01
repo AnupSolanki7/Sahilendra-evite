@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { coupleName, eventDate, eventTime, formatDate, wedding, type Venue } from "@/data/wedding";
+import { coupleName, eventDate, eventTime, formatDate, preWeddingTime, wedding, type Venue } from "@/data/wedding";
 import InvitationExperience from "@/components/InvitationExperience";
 import { Heading, HeartRule, Icon } from "@/components/Ornaments";
 import { Countdown, DressCodeGuide, Gallery, RSVP } from "@/components/GuestFeatures";
@@ -101,7 +101,7 @@ function Schedule() {
                   <time dateTime={startsAt}>
                     {formatDate(startsAt, { weekday: "long" })}<br />
                     {formatDate(startsAt, { dateStyle: "long" })}<br />
-                    {eventTime(startsAt)}
+                    {preWeddingTime(startsAt)}
                   </time>
                   <em>{locationLabel}</em>
                 </div>

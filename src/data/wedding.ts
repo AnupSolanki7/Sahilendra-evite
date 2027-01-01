@@ -160,6 +160,7 @@ export function formatDate(iso: string, options: Intl.DateTimeFormatOptions) {
 export const eventDate = (iso: string) => formatDate(iso, { dateStyle: "full" });
 export const eventTime = (iso: string) =>
   formatDate(iso, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+export const preWeddingTime = (iso: string) => `${eventTime(iso)} onwards`;
 
 // Keep a separate reminder for each family, even when the times coincide.
 export const calendarEvents: Celebration[] = [
@@ -168,7 +169,7 @@ export const calendarEvents: Celebration[] = [
     name: `${event.name} · ${side}’s Side`,
     startsAt,
     locationLabel,
-    description: `${event.description}\n${event.theme} — ${event.dressCode}`,
+    description: `${preWeddingTime(startsAt)}\n${event.description}\n${event.theme} — ${event.dressCode}`,
   }))),
   ...wedding.events,
 ];
